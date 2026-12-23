@@ -1133,6 +1133,9 @@ dialog[open] {
     left: auto;
     width: 112%;
     right: -4%;
+    top: auto;
+    height: min(100%, 51vw);
+    mask-image: linear-gradient(transparent, black 14%);
   }
   .intro p {
     max-width: 23rem;
@@ -1203,6 +1206,7 @@ dialog[open] {
   .landscape {
     width: 126%;
     right: -9%;
+    height: min(100%, 57vw);
   }
   .hero:after {
     background:
@@ -1505,7 +1509,8 @@ dialog[open] {
     gap: 0.3rem;
   }
   .place > div {
-    gap: 0.33rem;
+    gap: 0.23rem;
+    letter-spacing: -0.035em;
     font-size: 0.75rem;
   }
 }
