@@ -15,22 +15,27 @@
     clearTimeout(fallback)
   }
 
-  // Each pair of paths has the same drawing commands. Only their coordinates change.
+  // Retract the stems before rounding the corners and opening the R.
   function outline(path) {
     const numbers = /-?\d+(?:\.\d+)?/g
     const shape = path.dataset.shape
     const start = Number(path.dataset.start)
     const travel = Number(path.dataset.end) - start
-    const from = path.getAttribute('d').match(numbers).map(Number)
-    const to = shape.match(numbers).map(Number)
+    const coords = (d) => d.match(numbers).map(Number)
+    const initial = coords(path.getAttribute('d'))
+    const join = coords(path.dataset.join)
+    const final = coords(shape)
     return (p) => {
+      const split = 0.32
+      const [from, to, k] =
+        p < split ? [initial, join, smooth(p / split)] : [join, final, smooth((p - split) / (1 - split))]
       let i = 0
-      path.setAttribute('transform', 'translate(' + (start + travel * p) + ')')
+      path.setAttribute('transform', 'translate(' + (start + travel * smooth(p)) + ')')
       path.setAttribute(
         'd',
         shape.replace(numbers, () => {
           const j = i++
-          return (from[j] + (to[j] - from[j]) * p).toFixed(2)
+          return (from[j] + (to[j] - from[j]) * k).toFixed(2)
         })
       )
     }
@@ -48,16 +53,16 @@
     return new Promise((resolve) => {
       function tick(now) {
         if (!opening.isConnected) return resolve()
-        const p = (now - start) / 670
+        const p = (now - start) / 440
         vowels.forEach((group, i) => {
-          const k = smooth((p - i * 0.07) / 0.48)
+          const k = smooth((p - i * 0.025) / 0.35)
           const x = i ? 176 : 62
-          group.setAttribute('transform', `translate(${k * (x - 8)} ${-12 * k}) scale(${1 - k} 1)`)
+          group.setAttribute('transform', `translate(${x * 0.55 * k} ${12 * k}) scale(${1 - 0.55 * k})`)
           group.setAttribute('opacity', 1 - k)
         })
-        h(smooth((p - 0.1) / 0.76))
-        t(smooth((p - 0.14) / 0.76))
-        r(smooth((p - 0.18) / 0.82))
+        h((p - 0.05) / 0.91)
+        t((p - 0.08) / 0.9)
+        r((p - 0.11) / 0.89)
         if (p < 1) requestAnimationFrame(tick)
         else resolve()
       }
@@ -76,7 +81,7 @@
         { opacity: 1, transform: 'none', offset: 0.53 },
         { opacity: 1, transform: 'none' }
       ],
-      { duration: 520, easing: 'linear' }
+      { duration: 470, easing: 'linear' }
     ).finished
     if (!opening.isConnected) return
     await drawSignature()
@@ -96,7 +101,7 @@
         { clipPath: 'polygon(0 -100vw, 100% -100vw, 100% calc(100% + 80vw), 0 100%)' },
         { clipPath: 'polygon(0 -100vw, 100% -100vw, 100% 0%, 0 -80vw)' }
       ],
-      { delay: 215, duration: 300, easing: 'ease-in-out', fill: 'forwards' }
+      { delay: 215, duration: 265, easing: 'ease-in-out', fill: 'forwards' }
     ).finished
     if (!opening.isConnected) return
     curtain.remove()
@@ -107,7 +112,7 @@
     const y = dest.top + dest.height / 2 - rect.top - rect.height / 2
     opening.animate([{ backgroundColor: '#fff' }, { backgroundColor: '#ffffff00' }], {
       delay: 45,
-      duration: 485,
+      duration: 430,
       easing: 'ease-in-out',
       fill: 'forwards'
     })
@@ -116,7 +121,7 @@
         { transform: 'none' },
         { transform: `translate(${x}px,${y}px) scale(${dest.width / rect.width})` }
       ],
-      { duration: 560, easing: ease, fill: 'forwards' }
+      { duration: 500, easing: ease, fill: 'forwards' }
     ).finished
   }
 

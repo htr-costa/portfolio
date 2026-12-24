@@ -12,10 +12,11 @@ const activity = JSON.parse(await readFile('src/activity.json', 'utf8'))
 const { commits } = JSON.parse(await readFile('src/commits.json', 'utf8'))
 
 test('A abertura transforma o nome nos mesmos contornos da marca em SVG', () => {
-  const paths = [...introduction.matchAll(/ d="([^"]+)" data-shape="([^"]+)"/g)]
+  const paths = [...introduction.matchAll(/ d="([^"]+)" data-shape="([^"]+)" data-join="([^"]+)"/g)]
   const commands = (path) => path.replace(/-?\d+(?:\.\d+)?/g, '#')
   assert.equal(paths.length, 3)
-  for (const [, from, to] of paths) {
+  for (const [, from, to, join] of paths) {
+    assert.equal(commands(from), commands(join))
     assert.equal(commands(from), commands(to))
     assert.ok(brandFile().includes(to) && monogram.includes(to))
   }

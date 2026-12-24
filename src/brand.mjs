@@ -5,18 +5,21 @@ const letters = [
     x: 0,
     d: 'M0 0H18.8V17.3H52V17.3H52C65.3 17.3 74.5 25.5 74.5 38V69.9H58V39C58 34.1 54.5 30.9 49.1 30.9H16.6V69.9H0Z',
     from: 'M0 0H16V27H45V0H61C61 0 61 0 61 0V70H45V41C45 41 45 41 45 41H16V70H0Z',
+    join: 'M0 0H16V23H45V23H61C61 23 61 23 61 23V70H45V41C45 39 43 37 41 37H16V70H0Z',
     start: -42.35
   },
   {
     x: 80.65,
     d: 'M0 0.8H16.8V17.3H43.4V30.9H16.8V47C16.8 52.4 19.8 55.1 25.1 55.1H47.5V69.9H22.2C8.4 69.9 0 61 0 48.5V30.9H0V17.3H0Z',
     from: 'M0 3H15.5V17H28V29H15.5V50C15.5 55.3 17.8 57 22.6 57H29V70H19C6 70 0 64 0 51V29H-9V17H0Z',
+    join: 'M0 2H16V17H31V30H16V49C16 54 19 56 23 56H33V70H20C7 70 0 63 0 50V30H0V17H0Z',
     start: 114.65
   },
   {
     x: 127.8,
     d: 'M0 0.5H50V0.5C63.5 0.5 73.5 9.9 73.5 22.6C73.5 35.5 63.7 44.6 50.5 44.6L50.5 44.6H50.5C47 44.6 43 44.6 39.7 44.6L72.4 70.5H48.3L1 31.3H49.5C54.9 31.3 57.6 27.7 57.6 22.6C57.6 17.6 54.4 14 49.5 14H0Z',
-    from: 'M0 17H15V25C18 19 23 16 31 16C33 16 34 16 35 16L35 31H32C22 31 16 36 16 45L16 70H0L0 45H0C0 45 0 40 0 38C0 35 0 34 0 32H0Z',
+    from: 'M0 17H15V25C18 19 23 16 35 16C35 21 35 26 35 31L35 31H32C22 31 16 36 16 45L16 70H0L0 45H0C0 45 0 40 0 38C0 35 0 34 0 32H0Z',
+    join: 'M0 14H15V14C27 14 38 14 38 21.5C38 26 35 29 30 29L30 29H30C23 29 16 33 16 43L16 70H0L0 42H0C0 42 0 40 0 38C0 35 0 34 0 32H0Z',
     start: 208.65
   }
 ]
@@ -32,7 +35,7 @@ export const monogram = `<svg viewBox="${box}" fill="currentColor" aria-hidden="
 export const introduction = `<div class="opening" aria-hidden="true">
   <svg class="wordmark" viewBox="${box}" fill="currentColor">
     ${vowels}
-    ${letters.map(({ start, x, from, d }) => `<path transform="translate(${start})" data-start="${start}" data-end="${x}" d="${from}" data-shape="${d}"/>`).join('')}
+    ${letters.map(({ start, x, from, join, d }) => `<path transform="translate(${start})" data-start="${start}" data-end="${x}" d="${from}" data-shape="${d}" data-join="${join}"/>`).join('')}
   </svg>
 </div>`
 
