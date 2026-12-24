@@ -182,11 +182,7 @@ export function render(lang, activity, site, live = false, commits = null) {
   </header>
   <main id="principal">
     <section class="wrap hero" id="inicio" aria-labelledby="name">
-      <div class="landscape" aria-hidden="true">
-        <img src="images/guaiba.webp" width="1536" height="1024" alt="" fetchpriority="high">
-        <canvas></canvas>
-      </div>
-      <div class="intro">
+      <div class="hero-copy">
         <div class="role">${icon('code')}${text('Desenvolvedor', 'Software developer')}</div>
         <h1 id="name">Heitor Costa<br>Grivicich<span class="brand-stop" aria-hidden="true">.</span></h1>
         <p>${text('Estagio em TI na', 'I’m an IT intern at')} <strong>${text('Brigada Militar do RS', 'Brigada Militar')}</strong> ${text('e estudo Engenharia de Software na', 'and a Software Engineering student at')} <strong>PUCRS</strong>.</p>
@@ -198,6 +194,10 @@ export function render(lang, activity, site, live = false, commits = null) {
             <a href="mailto:${profile.email}" aria-label="E-mail">${icon('mail')}</a>
           </div>
         </div>
+      </div>
+      <div class="landscape" aria-hidden="true">
+        <img src="images/guaiba.webp" width="1536" height="1024" alt="" fetchpriority="high">
+        <canvas></canvas>
       </div>
       <div class="place">${icon('pin')}<span>${text('Porto Alegre, RS, Brasil', 'Porto Alegre, RS, Brazil')}</span><span aria-hidden="true">·</span><time></time></div>
     </section>

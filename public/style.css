@@ -354,15 +354,12 @@ html:has(:target) .opening {
   grid-template-rows: auto auto;
   align-items: center;
   padding: calc(var(--bar) + clamp(3.3rem, 5.65vw, 5.75rem)) 0 clamp(3rem, 4.8vw, 5rem);
-  isolation: isolate;
 }
-.intro {
+.hero-copy {
   grid-column: 1;
   grid-row: 1/3;
-  position: relative;
-  z-index: 1;
-  align-self: center;
 }
+/* Keep canvas repaints local to the illustration, separate from the text. */
 .landscape {
   grid-column: 2;
   grid-row: 1;
@@ -370,7 +367,7 @@ html:has(:target) .opening {
   align-self: end;
   width: 103%;
   margin-left: -1.5%;
-  mix-blend-mode: multiply;
+  contain: paint;
 }
 .landscape img {
   filter: contrast(1.055);
@@ -406,7 +403,7 @@ html:has(:target) .opening {
   color: var(--accent);
 }
 h1 {
-  font-size: clamp(3.75rem, 6.65vw, 6rem);
+  font-size: clamp(min(7.35vw, 3.75rem), 6.65vw, 6rem);
   font-weight: 665;
   line-height: 0.985;
   letter-spacing: -0.061em;
@@ -414,7 +411,7 @@ h1 {
   margin-left: -0.048em;
   white-space: nowrap;
 }
-.intro p {
+.hero-copy p {
   margin-top: 1.5rem;
   font-size: clamp(1.05rem, 1.31vw, 1.19rem);
   line-height: 1.6;
@@ -423,7 +420,7 @@ h1 {
   letter-spacing: -0.017em;
   text-wrap: pretty;
 }
-.intro strong {
+.hero-copy strong {
   color: var(--text);
   font-weight: 565;
 }
@@ -1619,7 +1616,7 @@ dialog[open] {
     width: 1.38rem;
     height: 1.38rem;
   }
-  .intro p {
+  .hero-copy p {
     font-size: 1rem;
   }
   .place {
@@ -1687,7 +1684,7 @@ dialog[open] {
   h1 {
     font-size: clamp(2.95rem, 14.6vw, 5.4rem);
   }
-  .intro p {
+  .hero-copy p {
     font-size: 1.045rem;
     max-width: 24em;
     margin-top: 1.12rem;
@@ -1704,13 +1701,11 @@ dialog[open] {
     padding: 0 1.12rem;
   }
   .landscape {
-    order: 2;
     align-self: center;
     width: min(100%, 28rem);
     margin: 1.28rem 0 0;
   }
   .place {
-    order: 3;
     align-self: center;
     justify-content: center;
     width: min(100%, 28rem);
