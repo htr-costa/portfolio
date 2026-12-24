@@ -51,8 +51,8 @@ test('As galerias da AGES incluem as telas, o guia visual e as duas wikis de arq
     assert.equal(new Set(files).size, count)
     for (const file of files) assert.ok((await readFile(`public/images/${file}.webp`)).length)
     assert.match(article, /wikis\/arquitetura/i)
-    assert.match(article, /A arquitetura da equipe/)
-    assert.match(article, /O que eu fiz/)
+    assert.match(article, /class="technical"/)
+    assert.match(article, id === 'taskee' ? /Minhas primeiras telas em React Native/ : /Do Figma ao login/)
   }
   assert.match(html, /modelagem do banco de dados/)
   assert.match(html, /arquitetura hexagonal/)

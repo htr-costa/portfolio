@@ -138,8 +138,8 @@ export const projects = [
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Jest'],
     intro: [
-      'Na AGES, desenvolvemos uma plataforma de cursos e vagas. Trabalhei nas telas de acesso, no currículo dos alunos e na modelagem do banco de dados.',
-      'At AGES, we built a platform for courses and job openings. I worked on account access, student résumés and database design.'
+      'Desenvolvemos uma plataforma de cursos e vagas para o Instituto Amores Fati. Trabalhei no acesso à conta, na edição do currículo e na modelagem do banco de dados.',
+      'We built a course and job platform for Instituto Amores Fati. I worked on account access, the résumé editor and database design.'
     ],
     images: [
       [
@@ -204,32 +204,44 @@ export const projects = [
     ],
     sections: [
       {
-        title: ['O que construímos em equipe', 'What we built as a team'],
+        title: ['Do Figma ao login', 'From Figma to sign-in'],
         copy: [
           [
-            'O aluno cria um perfil, monta o currículo e se inscreve em cursos. As empresas publicam vagas. A equipe de administração gerencia a plataforma em um painel próprio.',
-            'Students can set up a profile, build a résumé and enroll in courses. Companies post jobs, and administrators manage the platform from a dedicated dashboard.'
+            'Na plataforma, os alunos podem se inscrever em cursos e montar um currículo. As empresas publicam vagas. Para a equipe do instituto, criamos um painel de acompanhamento e relatórios em PDF.',
+            'Students at Instituto Amores Fati can enroll in courses and build a résumé. Employers can post jobs. We built a dashboard and PDF reports for the institute’s staff.'
+          ],
+          [
+            'Criei mais de sete protótipos no Figma. Depois, implementei a tela de login com cinco componentes reutilizáveis. Quando a pessoa escolhe o tipo de cadastro ou pede para recuperar a senha, o formulário muda no mesmo lugar.',
+            'I made more than seven Figma prototypes, then built the sign-in screen with five reusable components. When someone chooses an account type or requests a password reset, the form changes in place.'
           ]
         ]
       },
       {
-        title: ['O que eu fiz', 'My contributions'],
+        title: [
+          'O que acontece depois de “Esqueci minha senha”',
+          'What happens after “Forgot password”'
+        ],
         copy: [
           [
-            'Desenvolvi as telas responsivas de login, escolha do tipo de cadastro e recuperação de senha. Criei cinco componentes reutilizáveis para esses fluxos.',
-            'I built responsive screens for signing in, choosing an account type and resetting a password. I created five reusable components for these flows.'
+            'Na primeira versão, a tela simulava o pedido de recuperação. Liguei o formulário à API e implementei a página em que a pessoa define uma nova senha pelo link que recebe por e-mail.',
+            'The first version simulated the password reset request. I connected the form to the API and built the page people reach through the email link to set a new password.'
           ],
           [
-            'Participei da modelagem do banco de dados. Nas reuniões, discuti as alternativas com a equipe e ajudei a decidir como organizar os dados da plataforma.',
-            'I helped design the database. In team meetings, we weighed different options and decided together how to structure the data.'
+            'No back-end, trabalhei com o restante da equipe. Cada novo pedido invalida os links anteriores. O token tem prazo de validade e só o hash fica salvo no banco.',
+            'I worked with the rest of the team on the backend. Each new request invalidates earlier links. Tokens expire, and the database stores only their hashes.'
+          ]
+        ]
+      },
+      {
+        title: ['O vídeo no currículo do aluno', 'Adding a video to a student résumé'],
+        copy: [
+          [
+            'Ajudei a construir a página de edição do currículo e depois assumi a inclusão do vídeo de apresentação. Adicionei o campo ao formulário, validei a URL e ajustei a API para salvar o link e devolvê-lo também na consulta do administrador. Documentei os endpoints no Swagger e escrevi testes unitários com Jest.',
+            'I helped build the résumé editor, then took on video introductions. I added the form field, validated the URL and updated the API to save the link and include it when administrators retrieve a résumé. I documented the endpoints in Swagger and wrote unit tests with Jest.'
           ],
           [
-            'Implementei o vídeo de apresentação no currículo, do formulário ao banco. No formulário, validei a URL e fiz o campo vazio enviar null à API. Atualizei a regra de domínio e os endpoints de leitura e edição. Documentei o campo no Swagger e testei o serviço e o controlador com Jest.',
-            'I added video introductions to student résumés, from the form to the database. The form checks the URL and sends null if the field is empty. I updated the domain logic and the endpoints for reading and editing résumés. I documented the field in Swagger and tested the service and controller with Jest.'
-          ],
-          [
-            'Criei mais de sete protótipos no Figma para ajudar a equipe a definir os fluxos.',
-            'I made more than seven Figma prototypes to help the team work out the user flows.'
+            'Participei também das reuniões de modelagem do banco de dados. Com a equipe, discuti alternativas e ajudei a decidir como organizar os dados da plataforma.',
+            'I also helped design the database. In team meetings, we compared options and decided together how to structure the data.'
           ]
         ]
       }
@@ -244,8 +256,8 @@ export const projects = [
     status: ['Projeto acadêmico concluído', 'Completed academic project'],
     stack: ['React Native', 'React', 'TypeScript', 'Figma'],
     intro: [
-      'Meu primeiro projeto na AGES. Em uma equipe de 16 pessoas, desenvolvemos um app que transforma tarefas de eventos em desafios com ranking.',
-      'My first project at AGES. I worked on a team of 16 to turn event activities into challenges with a leaderboard.'
+      'No Taskee, quem participa de um evento cumpre desafios, envia fotos e acompanha o ranking pelo celular. Quem organiza cria as tarefas e avalia os envios em um painel web.',
+      'With Taskee, event participants complete challenges, submit photos and check the leaderboard on their phones. Organizers set tasks and review submissions in a web dashboard.'
     ],
     gallery: 'phones',
     images: [
@@ -288,33 +300,37 @@ export const projects = [
     ],
     sections: [
       {
-        title: ['O que construímos em equipe', 'What we built as a team'],
+        title: ['Minhas primeiras telas em React Native', 'My first screens in React Native'],
         copy: [
           [
-            'Quem participa recebe tarefas no celular, envia fotos para comprovar que as cumpriu e acompanha o ranking. Quem organiza cria as tarefas e modera os envios em um painel na web.',
-            'Participants get tasks on their phones, submit photos as proof and follow the leaderboard. Organizers create tasks and review submissions in a web dashboard.'
-          ]
-        ]
-      },
-      {
-        title: ['O que eu fiz', 'My contributions'],
-        copy: [
-          [
-            'Implementei as telas de login e de entrada pelo código do evento a partir dos protótipos no Figma. Também fiz a listagem de atividades de alimentação.',
-            'I built the sign-in and event code screens from the Figma prototypes. I also implemented the list of food-related activities.'
+            'O Taskee foi meu primeiro projeto na AGES e a primeira vez que usei o Figma. Em uma equipe de 16 pessoas, ajudei a desenhar o caminho de quem participa do evento, dos primeiros esboços aos protótipos interativos.',
+            'Taskee was my first project at AGES and my first time using Figma. I worked on a team of 16 and helped design the participant experience, from rough sketches to interactive prototypes.'
           ],
           [
-            'Participei do planejamento das sprints, das reuniões diárias, das retrospectivas e das revisões de código.',
-            'I took part in sprint planning, daily stand-ups, retrospectives and code reviews.'
+            'Depois, passei dos protótipos interativos para o código. Implementei o login e a tela em que o participante digita o código do evento. Foi ali que aprendi a lidar com a navegação e o estado das telas no React Native.',
+            'I went from interactive prototypes to building the sign-in and event code screens. That’s where I learned how to handle navigation and screen state in React Native.'
           ]
         ]
       },
       {
-        title: ['Design system', 'Design system'],
+        title: ['A programação de refeições', 'The meal schedule'],
         copy: [
           [
-            'O guia da equipe define as cores, a escala tipográfica em Plus Jakarta Sans e o arredondamento dos cantos. Criei quatro componentes e suas variações para tarefas, respostas de tarefas, perguntas e ranking.',
-            'Our team’s style guide defines the color palette, a type scale using Plus Jakarta Sans and the corner radii. I built four components and their variants for tasks, task responses, questions and the leaderboard.'
+            'Integrei a aba de alimentação à API do evento. A lista mostra o horário de cada refeição e indica quando ela já terminou. Também cuidei dos estados de carregamento e de erro, para que o participante soubesse se ainda estava esperando pelos dados ou se a consulta tinha falhado.',
+            'I connected the meals tab to the API. Along with showing meal times and whether service had ended, I handled what participants saw while the schedule was loading or if the request failed.'
+          ]
+        ]
+      },
+      {
+        title: ['Como mostrar o progresso de cada participante', 'Showing each participant’s progress'],
+        copy: [
+          [
+            'Criei quatro componentes do design system e suas variações. O cartão de tarefa mostra se ela está pendente, em andamento ou concluída. Combinei os componentes de pergunta e resposta para exibir os dados que vinham da API.',
+            'I built four design system components and their variants. The task card shows whether a task is pending, in progress or complete. I paired the question and answer components to display data from the API.'
+          ],
+          [
+            'No ranking, destaquei a linha de quem está usando o app. Assim, dá para encontrar a própria posição e pontuação sem ler a lista inteira. O guia visual abaixo mostra as cores, a escala tipográfica em Plus Jakarta Sans e os formatos dos cantos que usamos no projeto.',
+            'I highlighted the current participant’s row on the leaderboard so they could find their rank and score at a glance. The team’s style guide below shows the color palette, Plus Jakarta Sans type scale and corner radii.'
           ]
         ],
         figure: [

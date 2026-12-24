@@ -40,7 +40,7 @@ export const engineering = {
     ]
   },
   'amores-fati': {
-    title: ['A arquitetura da equipe', 'The team’s architecture'],
+    title: ['Arquitetura da plataforma', 'Platform architecture'],
     steps: [
       [
         'Next.js + React',
@@ -60,7 +60,7 @@ export const engineering = {
     ]
   },
   taskee: {
-    title: ['A arquitetura da equipe', 'The team’s architecture'],
+    title: ['Como o app e o painel se conectam', 'How the app and dashboard connect'],
     steps: [
       [
         'React Native + Expo',
