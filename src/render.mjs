@@ -3,7 +3,8 @@ import { engineering } from './engineering.mjs'
 import { mark, technologyDeck } from './technology.mjs'
 import { icon } from './icons.mjs'
 import { projects } from './projects.mjs'
-import { job, navigation, profile, technologies } from './profile.mjs'
+import { timeline } from './timeline.mjs'
+import { navigation, profile, technologies } from './profile.mjs'
 
 const escape = (value) =>
   String(value)
@@ -41,8 +42,8 @@ export function render(lang, activity, site, live = false, commits = null) {
   const download = `<a class="resume" ${attr('href', ...resume)} download>${icon('download')}${text('Baixar PDF', 'Download PDF')}</a>`
   const heading = (pt, english) =>
     `<h2>${text(pt, english)}<span class="period" aria-hidden="true"></span></h2>`
-  const stack = (items, logos = true) =>
-    `<ul class="stack">${items.map((item) => `<li>${logos ? mark(item) : ''}${Array.isArray(item) ? text(...item) : escape(item)}</li>`).join('')}</ul>`
+  const stack = (items) =>
+    `<ul class="stack">${items.map((item) => `<li>${mark(item)}${Array.isArray(item) ? text(...item) : escape(item)}</li>`).join('')}</ul>`
 
   function projectLink(project) {
     const [first] = project.images
@@ -226,34 +227,7 @@ export function render(lang, activity, site, live = false, commits = null) {
       ${heading('Projetos', 'Projects')}
       <div class="works">${projects.map(projectLink).join('')}</div>
     </section>
-    <section class="wrap block split" id="experiencia">
-      ${heading('Experiência', 'Experience')}
-      <div class="prose">
-        <div class="eyebrow">${text('Dez. de 2026 – atual', 'Dec 2026 – present')}</div>
-        <h3>${text('Estagiário de TI', 'IT intern')}</h3>
-        <div class="org">Brigada Militar do Rio Grande do Sul</div>
-        <p class="sub">${text('Setor de convênios do Comando Geral', 'Grant Management Division · General Command, Rio Grande do Sul State Military Police')}</p>
-        ${job.map((row) => `<p>${text(...row)}</p>`).join('')}
-        ${stack(['PHP', 'JavaScript', 'HTML', 'CSS', ['Sem framework', 'No framework']], false)}
-      </div>
-    </section>
-    <section class="wrap block split" id="formacao">
-      ${heading('Formação', 'Education')}
-      <div class="prose">
-        <div class="eyebrow">${text('Fev. de 2024 – jun. de 2028 · Em andamento', 'Feb 2024 – Jun 2028 · In progress')}</div>
-        <h3>${text('Engenharia de Software', 'Software Engineering')}</h3>
-        <div class="org">${text('Bacharelado · PUCRS', 'Bachelor’s degree · PUCRS')}</div>
-        <p>${text('Na AGES, a agência experimental de Engenharia de Software da PUCRS, trabalho com alunos de vários semestres. Foi lá que desenvolvemos o', 'At AGES, the experimental software engineering agency at PUCRS, I work with students at different stages of the degree. That’s where we built')} <a href="#amores-fati" data-project="amores-fati">Amores Fati</a> ${text('e o', 'and')} <a href="#taskee" data-project="taskee">Taskee</a>.</p>
-        <div class="course">
-          <h4>${text('Full Stack Web com Node, JavaScript e TypeScript', 'Full Stack Web Development with Node, JavaScript and TypeScript')}</h4>
-          <span>Udemy</span>
-        </div>
-        <div class="course languages-spoken">
-          <h4>${text('Idiomas', 'Languages')}</h4>
-          <span>${text('Português nativo e inglês avançado para leitura técnica.', 'Native Portuguese and advanced English for technical reading.')}</span>
-        </div>
-      </div>
-    </section>
+    ${timeline({ text, heading, stack, icon })}
     <section class="wrap block tech" id="tecnologias">
       ${heading('Tecnologias', 'Tech stack')}
       ${technologyDeck(text, label, icon)}

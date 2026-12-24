@@ -6,24 +6,19 @@ export const profile = {
 
 export const navigation = [
   ['projetos', 'Projetos', 'Projects'],
-  ['experiencia', 'Experiência', 'Experience'],
-  ['formacao', 'Formação', 'Education'],
+  ['trajetoria', 'Trajetória', 'Timeline'],
   ['tecnologias', 'Tecnologias', 'Tech stack'],
   ['contato', 'Contato', 'Contact']
 ]
 
 export const job = [
   [
-    'Desenvolvo e mantenho o sistema de gestão de convênios do Comando Geral. Ele acompanha o uso do dinheiro público desde o planejamento até a comprovação de cada gasto.',
-    'I develop and maintain the grant management system at General Command. It tracks public funds from the planning stage through to proof of expenditure.'
+    'Desenvolvo e mantenho uma plataforma web para a gestão de recursos, suprimentos, materiais e aquisições da Brigada Militar, do planejamento à prestação de contas.',
+    'I develop and maintain a web platform that Brigada Militar uses to manage resources, supplies, materials and procurement, from initial planning to final reporting.'
   ],
   [
-    'Converso com os policiais que usam o sistema para entender as regras de negócio. Monto protótipos, testo com eles e repito esse processo até acertarmos o fluxo.',
-    'I work with the officers who use the system to understand the business rules. I build prototypes, test them with the officers and refine the workflow over several rounds.'
-  ],
-  [
-    'Criei funcionalidades e permissões por perfil de policial. Conectei seções que antes funcionavam separadas e reorganizei a barra lateral de navegação.',
-    'I added features and tailored permissions to each officer’s role. I connected previously separate sections and reorganized the navigation sidebar.'
+    'Converso com os policiais para entender as regras de negócio e testo protótipos com eles antes de implementar essas regras no sistema. Também desenvolvo novas seções, ajusto permissões de acesso e corrijo problemas que surgem no uso diário.',
+    'I work with officers to understand the business rules behind their day-to-day tasks and test prototypes with them before putting those rules into practice. I also build new sections, adjust access permissions and fix bugs that come up in daily use.'
   ]
 ]
 

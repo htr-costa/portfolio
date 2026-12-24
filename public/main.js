@@ -37,7 +37,7 @@
     },
     { rootMargin: '0px 0px 48px' }
   )
-  document.querySelectorAll('.project, .prose, .toolbox>div').forEach((item) => reveal.observe(item))
+  document.querySelectorAll('.project, .history > li, .toolbox > div').forEach((item) => reveal.observe(item))
   menu.addEventListener('click', () => {
     const open = menu.getAttribute('aria-expanded') !== 'true'
     toggleMenu(open)

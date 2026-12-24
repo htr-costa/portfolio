@@ -82,6 +82,28 @@ test('Os projetos da AGES mantêm as galerias e só apontam para a wiki e o repo
   assert.match(html, /Plus Jakarta Sans/)
 })
 
+test('A trajetória mantém os marcos em ordem e resume as tecnologias de cada projeto', () => {
+  for (const language of ['pt', 'en']) {
+    const html = render(language, activity, '', false, commits)
+    const section = html.split('id="trajetoria">')[1].split('</section>')[0]
+    assert.match(
+      section,
+      /id="experiencia".*data-project="amores-fati".*data-project="taskee".*id="formacao"/s
+    )
+    assert.doesNotMatch(section, /Udemy|sem framework|no framework/i)
+    for (const branch of section.split('<li class="branch">').slice(1)) {
+      const id = branch.match(/data-project="([^"]+)"/)[1]
+      const project = projects.find((item) => item.id === id)
+      const labels = Array.from(
+        branch.split('</ul>')[0].matchAll(/<img class="mark"[^>]+>([^<]+)/g),
+        (match) => match[1]
+      )
+      assert.ok(labels.length > 0 && labels.length < project.stack.length)
+      assert.ok(labels.every((name) => project.stack.includes(name)))
+    }
+  }
+})
+
 test('O calendário rejeita respostas parciais do GitHub', async (t) => {
   t.mock.method(globalThis, 'fetch', async () => new Response('<html></html>'))
   await assert.rejects(getYear(2026, '2026-01-09'), /incompleto/)
