@@ -6,9 +6,25 @@ import { projects } from '../src/projects.mjs'
 import { getYear, publicCommits } from '../src/github.mjs'
 import { engineering } from '../src/engineering.mjs'
 import { marks } from '../src/technology.mjs'
+import { brandFile, introduction, monogram } from '../src/brand.mjs'
 
 const activity = JSON.parse(await readFile('src/activity.json', 'utf8'))
 const { commits } = JSON.parse(await readFile('src/commits.json', 'utf8'))
+
+test('A abertura transforma o nome nos mesmos contornos da marca em SVG', () => {
+  const paths = [...introduction.matchAll(/ d="([^"]+)" data-shape="([^"]+)"/g)]
+  const commands = (path) => path.replace(/-?\d+(?:\.\d+)?/g, '#')
+  assert.equal(paths.length, 3)
+  for (const [, from, to] of paths) {
+    assert.equal(commands(from), commands(to))
+    assert.ok(brandFile().includes(to) && monogram.includes(to))
+  }
+  for (const lang of ['pt', 'en']) {
+    const html = render(lang, activity, '', false, commits)
+    assert.equal(html.split(monogram).length - 1, 2)
+    assert.ok(html.includes(introduction))
+  }
+})
 
 test('O total de commits ignora a seleção de ano e rejeita buscas incompletas', async (t) => {
   const mock = t.mock.method(globalThis, 'fetch', async () =>
@@ -53,7 +69,10 @@ test('Os projetos da AGES mantêm as galerias e só apontam para a wiki e o repo
     const urls = Array.from(article.matchAll(/href="(https:[^"]+)"/g), (match) => match[1])
     assert.equal(urls.length, 2)
     assert.match(urls[0], /wikis\/home$/)
-    assert.equal(urls[1], id === 'taskee' ? 'https://tools.ages.pucrs.br/taskee' : 'https://github.com/amores-fati')
+    assert.equal(
+      urls[1],
+      id === 'taskee' ? 'https://tools.ages.pucrs.br/taskee' : 'https://github.com/amores-fati'
+    )
     assert.match(article, /<section class="technical">/)
     assert.doesNotMatch(article, /<details/)
   }

@@ -1,71 +1,125 @@
 ;(() => {
   const root = document.documentElement
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const opening = document.querySelector('.opening')
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  const logo = document.querySelector('.masthead .logo svg')
   const word = opening.querySelector('.wordmark')
-  const logo = document.querySelector('.masthead .logo')
+  const events = ['pointerdown', 'keydown', 'wheel']
   const ease = 'cubic-bezier(.72,0,.15,1)'
-  const logoHold = 360
-  const stopOpening = () => {
+
+  function stopOpening() {
     opening.remove()
     root.classList.remove('animating')
-    window.removeEventListener('pointerdown', stopOpening)
-    window.removeEventListener('keydown', stopOpening)
-    window.removeEventListener('wheel', stopOpening)
+    for (const event of events) window.removeEventListener(event, stopOpening)
+    reduce.removeEventListener('change', stopOpening)
+    clearTimeout(fallback)
   }
-  async function introduce() {
-    if (reduce.matches || location.hash || scrollY > 0 || !word.animate) return stopOpening()
-    root.classList.add('animating')
-    for (const name of ['pointerdown', 'keydown', 'wheel'])
-      window.addEventListener(name, stopOpening, { passive: true })
-    await Promise.race([
-      document.fonts.load('750 96px Geist'),
-      new Promise((resolve) => setTimeout(resolve, 250))
-    ])
-    if (!opening.isConnected) return
-    const vowels = Array.from(word.querySelectorAll('.vowels'))
-    const widths = vowels.map((s) => s.getBoundingClientRect().width)
-    const fade = word.animate(
-      [
-        { opacity: 0, transform: 'translateY(14px)' },
-        { opacity: 1, transform: 'translateY(0)' }
-      ],
-      { duration: 300, easing: 'ease-out' }
-    )
-    await fade.finished
-    const folds = vowels.map((vowel, i) =>
-      vowel.animate(
-        [
-          { width: widths[i] + 'px', opacity: 1, transform: 'translateY(0)' },
-          { opacity: 0, transform: 'translateY(-.45em)', offset: 0.58 },
-          { width: '0px', opacity: 0, transform: 'translateY(-.45em)' }
-        ],
-        { delay: 240 + i * 50, duration: 600, easing: 'cubic-bezier(.56,0,.22,1)', fill: 'forwards' }
+
+  // Each pair of paths has the same drawing commands. Only their coordinates change.
+  function outline(path) {
+    const numbers = /-?\d+(?:\.\d+)?/g
+    const shape = path.dataset.shape
+    const start = Number(path.dataset.start)
+    const travel = Number(path.dataset.end) - start
+    const from = path.getAttribute('d').match(numbers).map(Number)
+    const to = shape.match(numbers).map(Number)
+    return (p) => {
+      let i = 0
+      path.setAttribute('transform', 'translate(' + (start + travel * p) + ')')
+      path.setAttribute(
+        'd',
+        shape.replace(numbers, () => {
+          const j = i++
+          return (from[j] + (to[j] - from[j]) * p).toFixed(2)
+        })
       )
-    )
-    await Promise.all(folds.map((animation) => animation.finished))
+    }
+  }
+
+  function smooth(value) {
+    const t = Math.max(0, Math.min(1, value))
+    return t * t * (3 - 2 * t)
+  }
+
+  function drawSignature() {
+    const [h, t, r] = Array.from(word.querySelectorAll('[data-shape]'), outline)
+    const vowels = Array.from(word.querySelectorAll('.vowels'))
+    const start = performance.now()
+    return new Promise((resolve) => {
+      function tick(now) {
+        if (!opening.isConnected) return resolve()
+        const p = (now - start) / 670
+        vowels.forEach((group, i) => {
+          const k = smooth((p - i * 0.07) / 0.48)
+          const x = i ? 176 : 62
+          group.setAttribute('transform', `translate(${k * (x - 8)} ${-12 * k}) scale(${1 - k} 1)`)
+          group.setAttribute('opacity', 1 - k)
+        })
+        h(smooth((p - 0.1) / 0.76))
+        t(smooth((p - 0.14) / 0.76))
+        r(smooth((p - 0.18) / 0.82))
+        if (p < 1) requestAnimationFrame(tick)
+        else resolve()
+      }
+      requestAnimationFrame(tick)
+    })
+  }
+
+  async function introduce() {
+    if (reduce.matches || location.hash || scrollY > 0 || !word.animate) return
+    root.classList.add('animating')
+    for (const event of events) window.addEventListener(event, stopOpening, { passive: true })
+    reduce.addEventListener('change', stopOpening)
+    await word.animate(
+      [
+        { opacity: 0, transform: 'translateY(12px)' },
+        { opacity: 1, transform: 'none', offset: 0.53 },
+        { opacity: 1, transform: 'none' }
+      ],
+      { duration: 520, easing: 'linear' }
+    ).finished
     if (!opening.isConnected) return
+    await drawSignature()
+    if (!opening.isConnected) return
+
+    // The white and black impressions coincide while the diagonal passes over them.
+    const curtain = document.createElement('div')
+    curtain.className = 'curtain'
+    curtain.append(word)
+    const mark = logo.cloneNode(true)
+    mark.classList.add('wordmark')
+    opening.append(mark, curtain)
+    opening.style.background = '#fff'
+    opening.style.color = '#000'
+    await curtain.animate(
+      [
+        { clipPath: 'polygon(0 -100vw, 100% -100vw, 100% calc(100% + 80vw), 0 100%)' },
+        { clipPath: 'polygon(0 -100vw, 100% -100vw, 100% 0%, 0 -80vw)' }
+      ],
+      { delay: 215, duration: 300, easing: 'ease-in-out', fill: 'forwards' }
+    ).finished
+    if (!opening.isConnected) return
+    curtain.remove()
+
     const dest = logo.getBoundingClientRect()
-    const rect = word.getBoundingClientRect()
+    const rect = mark.getBoundingClientRect()
     const x = dest.left + dest.width / 2 - rect.left - rect.width / 2
     const y = dest.top + dest.height / 2 - rect.top - rect.height / 2
-    const ratio = dest.width / rect.width
     opening.animate([{ backgroundColor: '#fff' }, { backgroundColor: '#ffffff00' }], {
-      delay: logoHold + 60,
-      duration: 490,
+      delay: 45,
+      duration: 485,
       easing: 'ease-in-out',
       fill: 'forwards'
     })
-    await word.animate(
-      [{ transform: 'none' }, { transform: `translate(${x}px,${y}px) scale(${ratio})` }],
-      { delay: logoHold, duration: 580, easing: ease, fill: 'forwards' }
+    await mark.animate(
+      [
+        { transform: 'none' },
+        { transform: `translate(${x}px,${y}px) scale(${dest.width / rect.width})` }
+      ],
+      { duration: 560, easing: ease, fill: 'forwards' }
     ).finished
-    stopOpening()
   }
-  introduce().catch(stopOpening)
-  setTimeout(stopOpening, 3600)
 
-  reduce.addEventListener('change', () => {
-    if (reduce.matches) stopOpening()
-  })
+  const fallback = setTimeout(stopOpening, 3600)
+  introduce().then(stopOpening, stopOpening)
 })()

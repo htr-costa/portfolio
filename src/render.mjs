@@ -1,3 +1,4 @@
+import { introduction, monogram } from './brand.mjs'
 import { engineering } from './engineering.mjs'
 import { mark, technologyDeck } from './technology.mjs'
 import { icon } from './icons.mjs'
@@ -30,7 +31,7 @@ export function render(lang, activity, site, live = false, commits = null) {
   const label = (...args) => attr('aria-label', ...args)
   const external = (url, content, style = '') =>
     `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer" class="${style}">${content}</a>`
-  const logo = `<a href="#inicio" class="logo" ${label('Heitor Costa Grivicich · Início', 'Heitor Costa Grivicich · Home')}>Htr<span class="brand-stop">.</span></a>`
+  const logo = `<a href="#inicio" class="logo" ${label('Heitor Costa Grivicich · Início', 'Heitor Costa Grivicich · Home')}>${monogram}</a>`
   const languages = `<div class="languages" role="group" ${label('Idioma', 'Language')}>
     <button type="button" data-lang="pt-BR" lang="pt-BR" aria-pressed="${!en}" aria-label="Português">PT</button>
     <span aria-hidden="true">/</span>
@@ -165,7 +166,7 @@ export function render(lang, activity, site, live = false, commits = null) {
   <script defer src="resume.js"></script>
 </head>
 <body>
-  <div class="opening" aria-hidden="true"><div class="wordmark"><span>H</span><span class="vowels">ei</span><span>t</span><span class="vowels">o</span><span>r</span><span class="brand-stop">.</span></div></div>
+  ${introduction}
   <a class="skip" href="#principal">${text('Pular para o conteúdo', 'Skip to content')}</a>
   <header class="masthead">
     <div class="wrap topbar">
