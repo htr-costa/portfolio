@@ -44,15 +44,13 @@ export function render(lang, activity, site, live = false, commits = null) {
     `<ul class="stack">${items.map((item) => `<li>${logos ? mark(item) : ''}${Array.isArray(item) ? text(...item) : escape(item)}</li>`).join('')}</ul>`
 
   function projectLink(project) {
-    const [first] = project.images || []
-    const image = first
-      ? `<div class="project-preview ${first[0]}">
-      <img src="images/${first[0]}.webp" ${attr('alt', first[3], first[4])} loading="lazy" decoding="async">
-      ${first[0] === 'editor' ? '<img class="vertical" src="images/resultado.webp" alt="" loading="lazy" decoding="async">' : ''}
-    </div>`
-      : ''
-    return `<article class="project ${first ? 'feature' : 'academic'}">
-      ${image}
+    const [first] = project.images
+    const cover = project.gallery === 'phones' ? project.images.slice(0, 3) : [first]
+    return `<article class="project">
+      <div class="project-preview ${project.id}" aria-hidden="true">
+        ${cover.map(([file]) => `<img src="images/${file}.webp" alt="" loading="lazy" decoding="async">`).join('')}
+        ${project.id === 'streamers-best-friend' ? '<img class="vertical" src="images/resultado.webp" alt="" loading="lazy" decoding="async">' : ''}
+      </div>
       <div class="project-info">
         <div class="eyebrow">${icon(project.icon)}${text(...project.kind)} <span class="date">${text(...project.period)}</span></div>
         <h3><a href="#${project.id}" data-project="${project.id}" aria-haspopup="dialog">${escape(project.name)}</a></h3>
@@ -70,17 +68,34 @@ export function render(lang, activity, site, live = false, commits = null) {
     </section>`
   }
 
-  function gallery(images) {
+  function frameData([file, pt, english, altPt, altEn]) {
+    return `data-image="${file}" data-pt="${escape(altPt)}" data-en="${escape(altEn)}" data-caption="${escape(pt)}" data-caption-en="${escape(english)}"`
+  }
+
+  function still(image, caption = true) {
+    const [file, pt, english, altPt, altEn] = image
+    return `<button type="button" class="still" ${frameData(image)} aria-haspopup="dialog" ${label('Ampliar ' + pt, 'Enlarge ' + english)}>
+      <img src="images/${file}.webp" loading="lazy" ${attr('alt', altPt, altEn)}>
+      <span>${caption ? text(pt, english) : ''}${icon('expand')}</span>
+    </button>`
+  }
+
+  function gallery({ images, gallery }) {
+    if (gallery === 'phones') {
+      return `<div class="gallery phones" role="group" ${label('Telas do aplicativo', 'App screens')}>
+        ${images.map((image) => still(image)).join('')}
+      </div>`
+    }
     const [first] = images
     return `<div class="gallery">
-      <button type="button" class="enlarge" ${label('Ampliar imagem', 'Enlarge image')}>
+      <button type="button" class="enlarge" aria-haspopup="dialog" ${label('Ampliar imagem', 'Enlarge image')} ${images.length === 1 ? frameData(first) : ''}>
         <img src="images/${first[0]}.webp" loading="lazy" ${attr('alt', first[3], first[4])}>
         <span>${icon('expand')}</span>
       </button>
       ${
         images.length > 1
           ? `<div class="frames" role="group" ${label('Telas do projeto', 'Project screenshots')}>
-        ${images.map(([file, pt, english, altPt, altEn], index) => `<button data-image="${file}" data-pt="${altPt}" data-en="${altEn}" aria-pressed="${index === 0}">${text(pt, english)}</button>`).join('')}
+        ${images.map((image, index) => `<button type="button" ${frameData(image)} aria-pressed="${index === 0}">${text(image[1], image[2])}</button>`).join('')}
       </div>`
           : ''
       }
@@ -97,9 +112,9 @@ export function render(lang, activity, site, live = false, commits = null) {
         <p>${text(...project.intro)}</p>
         ${stack(project.stack)}
       </header>
-      ${project.images ? gallery(project.images) : ''}
+      ${gallery(project)}
       <div class="narrative">
-        ${project.sections.map(({ title, copy }) => `<section><h3>${text(...title)}</h3>${copy.map((row) => `<p>${text(...row)}</p>`).join('')}</section>`).join('')}
+        ${project.sections.map(({ title, copy, figure }) => `<section><h3>${text(...title)}</h3>${copy.map((row) => `<p>${text(...row)}</p>`).join('')}${figure ? still(figure, false) : ''}</section>`).join('')}
         ${techNotes(project.id)}
         <div class="sources">
           ${project.links.map(([url, pt, english]) => external(url, text(pt, english))).join('')}
@@ -142,6 +157,7 @@ export function render(lang, activity, site, live = false, commits = null) {
   <link rel="preload" href="images/guaiba.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script defer src="main.js"></script>
+  <script defer src="gallery.js"></script>
   <script defer src="activity.js"></script>
   <script defer src="motion.js"></script>
   <script defer src="guaiba.js"></script>
@@ -286,6 +302,11 @@ export function render(lang, activity, site, live = false, commits = null) {
   <dialog class="lightbox" ${label('Imagem ampliada', 'Enlarged image')}>
     <button class="close" ${label('Fechar imagem', 'Close image')}>${icon('close')}</button>
     <div class="lightbox-scroll"><img alt=""></div>
+    <div class="viewer-nav">
+      <button type="button" data-step="-1" ${label('Imagem anterior', 'Previous image')}>${icon('down')}</button>
+      <span aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-step="1" ${label('Próxima imagem', 'Next image')}>${icon('down')}</button>
+    </div>
   </dialog>
 </body>
 </html>`

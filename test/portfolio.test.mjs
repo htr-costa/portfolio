@@ -40,6 +40,25 @@ test('A soma dos dias confere com o total de cada ano', () => {
   }
 })
 
+test('As galerias da AGES incluem as telas, o guia visual e as duas wikis de arquitetura', async () => {
+  const html = render('pt', activity, '', false, commits)
+  for (const [id, count] of [
+    ['amores-fati', 4],
+    ['taskee', 5]
+  ]) {
+    const article = html.split(`data-case="${id}"`)[1].split('</article>')[0]
+    const files = Array.from(article.matchAll(/data-image="([^"]+)"/g), (match) => match[1])
+    assert.equal(new Set(files).size, count)
+    for (const file of files) assert.ok((await readFile(`public/images/${file}.webp`)).length)
+    assert.match(article, /wikis\/arquitetura/i)
+    assert.match(article, /A arquitetura da equipe/)
+    assert.match(article, /O que eu fiz/)
+  }
+  assert.match(html, /modelagem do banco de dados/)
+  assert.match(html, /arquitetura hexagonal/)
+  assert.match(html, /Plus Jakarta Sans/)
+})
+
 test('O calendário rejeita respostas parciais do GitHub', async (t) => {
   t.mock.method(globalThis, 'fetch', async () => new Response('<html></html>'))
   await assert.rejects(getYear(2026, '2026-01-09'), /incompleto/)

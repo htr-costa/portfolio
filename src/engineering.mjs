@@ -40,22 +40,22 @@ export const engineering = {
     ]
   },
   'amores-fati': {
-    title: ['O caminho do link de apresentação', 'How the video link travels through the app'],
+    title: ['A arquitetura da equipe', 'The team’s architecture'],
     steps: [
       [
-        'Next.js',
-        'Adicionei videoPresentationUrl ao formulário. Verifico se a URL é completa e envio null quando o campo fica vazio.',
-        'I added videoPresentationUrl to the form. I check for a full URL and send null when the field is empty.'
+        'Next.js + React',
+        'O App Router organiza as páginas de alunos, empresas e administradores. Os serviços usam Axios para chamar a API REST. O React Query cuida do cache das consultas.',
+        'The App Router organizes pages for students, employers and administrators. A service layer calls the REST API with Axios, and React Query caches the results.'
       ],
       [
         'NestJS',
-        'Atualizei o contrato do PUT /students/me/resume e a resposta de consulta do currículo. Documentei o campo no Swagger.',
-        'I updated the PUT /students/me/resume contract and the résumé response, then documented the field in Swagger.'
+        'A API segue a arquitetura hexagonal. Os controladores HTTP chamam os casos de uso. O núcleo define as regras de negócio e os contratos que os adaptadores implementam para acessar o banco.',
+        'The API uses a hexagonal architecture. HTTP controllers call use cases in the core, which defines the business rules and the interfaces that database adapters implement.'
       ],
       [
-        'PostgreSQL + Jest',
-        'Passei o valor pela entidade e pelo repositório. Cobri o comportamento do serviço e do controlador com testes unitários.',
-        'I wired the value through the entity and repository, then added unit tests for the service and controller.'
+        'PostgreSQL + TypeORM',
+        'A tabela users guarda os dados comuns às contas. As tabelas de alunos, empresas e administradores usam o mesmo ID para ligar cada perfil à sua conta. As migrations do TypeORM registram as mudanças no esquema.',
+        'The users table stores shared account details. Separate tables for students, employers and administrators link each profile to its account by the same ID. TypeORM migrations track schema changes.'
       ]
     ]
   },

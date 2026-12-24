@@ -72,8 +72,8 @@ export const deck = [
   ],
   [
     'PostgreSQL',
-    'Implementei o armazenamento do link do vídeo no currículo do aluno.',
-    'I worked on storing the video introduction link in each student’s résumé.'
+    'Participei da modelagem do banco do Amores Fati e implementei o armazenamento do link de vídeo no currículo.',
+    'I helped design the Amores Fati database and implemented storage for résumé video links.'
   ],
   [
     'React Native',

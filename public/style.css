@@ -806,18 +806,18 @@ h1 {
 .project-preview img {
   transition: transform 0.62s var(--ease);
 }
-.project-preview.editor {
+.project-preview.streamers-best-friend {
   background: #f0efeb;
   background-image: radial-gradient(#c4c3bd 0.75px, transparent 1px);
   background-size: 9px 9px;
 }
-.editor img {
+.streamers-best-friend img {
   width: 81%;
   margin-left: -5%;
   border-radius: 0.38rem;
   box-shadow: 0 12px 24px #0003;
 }
-.editor .vertical {
+.streamers-best-friend .vertical {
   width: 22%;
   position: absolute;
   right: 7%;
@@ -830,7 +830,45 @@ h1 {
   height: 100%;
   object-fit: cover;
 }
-.project:hover .project-preview img:first-child {
+.project-preview.amores-fati {
+  background: radial-gradient(#ebd683 0.85px, transparent 1px) 0 0 / 10px 10px, #fff1b3;
+}
+.amores-fati img {
+  width: 87%;
+  border-radius: 0.46rem;
+  box-shadow: 0 2px 4px #39200017, 0 12px 26px #633f0e29;
+}
+.project-preview.taskee {
+  display: flex;
+  justify-content: center;
+  gap: 4%;
+  background: linear-gradient(135deg, #dceae8, #afcac7);
+}
+.taskee img {
+  width: 21%;
+  border: clamp(2px, 0.23vw, 4px) solid #1b2325;
+  box-shadow: 0 2px 3px #0a2f3440, 0 15px 20px -8px #0c342f59;
+  border-radius: 15% / 7%;
+  transform: translateY(9%) rotate(var(--tilt));
+}
+.taskee img:first-child {
+  --tilt: -7deg;
+}
+.taskee img:nth-child(2) {
+  z-index: 1;
+  width: 22%;
+  transform: translateY(0);
+}
+.taskee img:last-child {
+  --tilt: 7deg;
+}
+.project:is(:hover, :focus-within) .taskee img {
+  transform: translateY(3%) rotate(calc(var(--tilt) * 0.55));
+}
+.project:is(:hover, :focus-within) .taskee img:nth-child(2) {
+  transform: translateY(-3%) scale(1.035);
+}
+.project:is(:hover, :focus-within) .project-preview:not(.taskee) img:first-child {
   transform: scale(1.04);
 }
 .project:hover .vertical {
@@ -1218,6 +1256,66 @@ dialog[open] {
 .gallery {
   padding: 0 1.5rem;
 }
+.phones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0 1.5rem;
+  padding: 1.7rem 1.5rem 1.15rem;
+  border-radius: 0.8rem;
+  background: #edf3f2;
+}
+.still {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  cursor: zoom-in;
+  width: 100%;
+  min-width: 0;
+}
+.still img {
+  width: 100%;
+  border-radius: 0.6rem;
+  transition: transform 0.4s var(--ease);
+}
+.phones img {
+  aspect-ratio: 393 / 852;
+  object-fit: contain;
+  background: #f6f6f6;
+  border: 2px solid #222;
+  border-radius: 13% / 6%;
+  box-shadow: 0 5px 12px #12312e12;
+}
+.still span {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 0.91rem;
+  font-weight: 500;
+}
+.still .icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.still:is(:hover, :focus-visible) img {
+  transform: translateY(-4px);
+}
+.still:is(:hover, :focus-visible) span {
+  color: var(--light);
+}
+.narrative .still {
+  margin-top: 1.35rem;
+  position: relative;
+}
+.narrative .still > span {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  padding: 0.7rem;
+  border-radius: 0.4rem;
+  background: #161616cf;
+  color: #fff;
+}
 .enlarge {
   position: relative;
   width: 100%;
@@ -1246,7 +1344,8 @@ dialog[open] {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.7rem;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.7rem;
   margin-top: 1rem;
 }
 .frames button {
@@ -1300,6 +1399,10 @@ dialog[open] {
   background: #161616f5;
   border: none;
 }
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
 .lightbox .close {
   position: fixed;
   top: 1.5rem;
@@ -1308,20 +1411,64 @@ dialog[open] {
   background: white;
 }
 .lightbox-scroll {
-  height: 100%;
   overflow: auto;
-  display: grid;
-  place-items: center;
+  display: flex;
+  overscroll-behavior: contain;
+  margin-top: 4.25rem;
 }
 .lightbox img {
+  margin: auto;
+  flex-shrink: 0;
   max-width: 97vw;
-  max-height: 94dvh;
+  max-height: 100%;
   cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
 }
 .lightbox img.zoomed {
   max-width: none;
   max-height: none;
+  touch-action: auto;
   cursor: zoom-out;
+}
+.viewer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  color: white;
+  padding: 0.7rem 1rem max(0.85rem, env(safe-area-inset-bottom));
+}
+.viewer-nav > span {
+  text-align: center;
+  min-width: min(13rem, 53vw);
+  font: 450 0.87rem/1.45 var(--mono);
+}
+.viewer-nav button {
+  border: 1px solid #ffffff70;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: none;
+  border-radius: 50%;
+}
+.viewer-nav button:hover {
+  background: #ffffff1a;
+}
+.viewer-nav button:first-child svg {
+  transform: rotate(90deg);
+}
+.viewer-nav button:last-child svg {
+  transform: rotate(-90deg);
+}
+.lightbox :focus-visible {
+  outline-color: #fff;
+}
+@media (orientation: landscape) and (max-height: 36rem) {
+  .lightbox-scroll {
+    margin: 0 4.5rem;
+  }
+  .lightbox img:not(.zoomed) {
+    max-width: 100%;
+  }
 }
 
 /* In-page PDF reader */
@@ -1756,7 +1903,26 @@ dialog[open] {
     padding: 0 3vw;
   }
   .frames {
-    gap: 1.1rem;
+    column-gap: clamp(0.7rem, 4vw, 1.1rem);
+  }
+  .frames button {
+    font-size: 0.875rem;
+    min-height: 2.65rem;
+  }
+  .phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 4vw;
+    margin: 0 3vw;
+    padding: 5vw 5vw 4vw;
+  }
+  .phones .still span {
+    font-size: 0.825rem;
+  }
+  .viewer-nav {
+    gap: 0.5rem;
+  }
+  .viewer-nav > span {
+    font-size: 0.79rem;
   }
   .sources {
     gap: 1.2rem;

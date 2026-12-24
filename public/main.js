@@ -5,7 +5,6 @@
   const menu = bar.querySelector('.menu')
   const reader = document.querySelector('.case')
   const viewer = document.querySelector('.lightbox')
-  const zoom = viewer.querySelector('img')
   const cases = Array.from(document.querySelectorAll('[data-case]'))
   const sections = Array.from(nav.querySelectorAll('a'), (item) => document.querySelector(item.hash))
   const languages = document.querySelectorAll('[data-lang]')
@@ -172,48 +171,6 @@
   window.addEventListener('hashchange', route)
   setLanguage(languageFromUrl())
   route()
-
-  for (const gallery of reader.querySelectorAll('.gallery')) {
-    const frame = gallery.querySelector('img')
-    const buttons = gallery.querySelectorAll('[data-image]')
-    buttons.forEach((button) =>
-      button.addEventListener('click', () => {
-        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
-        frame.src = 'images/' + button.dataset.image + '.webp'
-        frame.alt = inEnglish() ? button.dataset.en : button.dataset.pt
-        frame.dataset.otherAlt = inEnglish() ? button.dataset.pt : button.dataset.en
-        frame.classList.remove('switching')
-        frame
-          .decode()
-          .then(() => frame.classList.add('switching'))
-          .catch(() => {})
-      })
-    )
-    gallery.querySelector('.enlarge').addEventListener('click', () => {
-      zoom.src = frame.src
-      zoom.alt = frame.alt
-      zoom.classList.remove('zoomed')
-      zoom.setAttribute('aria-pressed', 'false')
-      viewer.showModal()
-    })
-  }
-  function toggleZoom() {
-    const expanded = zoom.classList.toggle('zoomed')
-    viewer.querySelector('.lightbox-scroll').scrollTo(0, 0)
-    zoom.setAttribute('aria-pressed', String(expanded))
-  }
-  zoom.tabIndex = 0
-  zoom.setAttribute('role', 'button')
-  zoom.addEventListener('click', toggleZoom)
-  zoom.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault()
-      toggleZoom()
-    }
-  })
-  viewer.addEventListener('click', (event) => {
-    if (event.target !== zoom) viewer.close()
-  })
 
   const copy = document.querySelector('.copy')
   const result = document.querySelector('.address [role=status]')

@@ -138,10 +138,50 @@ export const projects = [
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Jest'],
     intro: [
-      'Na AGES, desenvolvemos uma plataforma que conecta alunos, cursos, empresas e vagas. Trabalhei no acesso à conta e no vídeo de apresentação do currículo.',
-      'At AGES, we built a platform that connects students with courses, employers and jobs. I worked on account access and video introductions for résumés.'
+      'Na AGES, desenvolvemos uma plataforma de cursos e vagas. Trabalhei nas telas de acesso, no currículo dos alunos e na modelagem do banco de dados.',
+      'At AGES, we built a platform for courses and job openings. I worked on account access, student résumés and database design.'
+    ],
+    images: [
+      [
+        'amores-login',
+        'Login',
+        'Sign-in',
+        'Login do Amores Fati com opções de cadastro, recuperação de senha e informações de acessibilidade',
+        'Amores Fati sign-in page with registration, password recovery and accessibility information'
+      ],
+      [
+        'amores-cursos',
+        'Cursos',
+        'Courses',
+        'Área do aluno com cursos disponíveis, próximas turmas e acesso ao currículo',
+        'Student dashboard with available courses, upcoming classes and a link to the résumé'
+      ],
+      [
+        'amores-empresa',
+        'Cadastro',
+        'Registration',
+        'Cadastro de empresa com dados da organização e do responsável pela conta',
+        'Employer registration form with company and account owner details'
+      ],
+      [
+        'amores-vagas',
+        'Vagas',
+        'Jobs',
+        'Painel da empresa com busca, filtros e opção de cadastrar a primeira vaga',
+        'Employer dashboard with search, filters and an option to post the first job'
+      ]
     ],
     links: [
+      [
+        'https://tools.ages.pucrs.br/sistema-amores-fati/wiki/-/wikis/arquitetura',
+        'Wiki de arquitetura',
+        'Architecture wiki'
+      ],
+      [
+        'https://tools.ages.pucrs.br/sistema-amores-fati/wiki/-/wikis/Banco%20de%20Dados',
+        'Modelo do banco de dados',
+        'Database schema'
+      ],
       [ages, 'Organização no GitHub', 'GitHub organization'],
       [
         ages + '/hub-frontend/commit/c4fe217384f1c9a3776ddb985e17c627a5ed7af6',
@@ -180,12 +220,16 @@ export const projects = [
             'I built responsive screens for signing in, choosing an account type and resetting a password. I created five reusable components for these flows.'
           ],
           [
-            'Implementei o vídeo de apresentação no currículo, do banco de dados ao formulário. Cuidei da regra de domínio, da validação da URL, dos endpoints, da documentação no Swagger e dos testes unitários.',
-            'I implemented résumé video introductions from the database through to the form. I handled the domain logic, URL validation, endpoints, Swagger documentation and unit tests.'
+            'Participei da modelagem do banco de dados. Nas reuniões, discuti as alternativas com a equipe e ajudei a decidir como organizar os dados da plataforma.',
+            'I helped design the database. In team meetings, we weighed different options and decided together how to structure the data.'
           ],
           [
-            'Também fiz mais de sete protótipos no Figma que ajudaram a equipe a definir os fluxos.',
-            'I also made more than seven Figma prototypes that helped the team work out the user flows.'
+            'Implementei o vídeo de apresentação no currículo, do formulário ao banco. No formulário, validei a URL e fiz o campo vazio enviar null à API. Atualizei a regra de domínio e os endpoints de leitura e edição. Documentei o campo no Swagger e testei o serviço e o controlador com Jest.',
+            'I added video introductions to student résumés, from the form to the database. The form checks the URL and sends null if the field is empty. I updated the domain logic and the endpoints for reading and editing résumés. I documented the field in Swagger and tested the service and controller with Jest.'
+          ],
+          [
+            'Criei mais de sete protótipos no Figma para ajudar a equipe a definir os fluxos.',
+            'I made more than seven Figma prototypes to help the team work out the user flows.'
           ]
         ]
       }
@@ -202,6 +246,37 @@ export const projects = [
     intro: [
       'Meu primeiro projeto na AGES. Em uma equipe de 16 pessoas, desenvolvemos um app que transforma tarefas de eventos em desafios com ranking.',
       'My first project at AGES. I worked on a team of 16 to turn event activities into challenges with a leaderboard.'
+    ],
+    gallery: 'phones',
+    images: [
+      [
+        'taskee-inicio',
+        'Boas-vindas',
+        'Welcome',
+        'Tela inicial do Taskee com as opções de criar conta e entrar',
+        'Taskee welcome screen with options to create an account or sign in'
+      ],
+      [
+        'taskee-eventos',
+        'Eventos',
+        'Events',
+        'Lista de eventos com datas, status e botão para adicionar um evento',
+        'Events list with dates, status and a button to add an event'
+      ],
+      [
+        'taskee-codigo',
+        'Código do evento',
+        'Event code',
+        'Entrada no evento com cinco campos para digitar o código',
+        'Event sign-in screen with five spaces for the event code'
+      ],
+      [
+        'taskee-refeicoes',
+        'Alimentação',
+        'Meals',
+        'Aba de alimentação com o horário e o status do café da manhã',
+        'Meals tab showing the breakfast schedule and status'
+      ]
     ],
     links: [
       ['https://tools.ages.pucrs.br/taskee', 'Ver na AGES', 'View on AGES'],
@@ -229,13 +304,25 @@ export const projects = [
             'I built the sign-in and event code screens from the Figma prototypes. I also implemented the list of food-related activities.'
           ],
           [
-            'Criei quatro componentes do design system e suas variações para tarefas, respostas de tarefas, perguntas e ranking.',
-            'I created four design system components and their variants for tasks, task responses, questions and the leaderboard.'
-          ],
-          [
             'Participei do planejamento das sprints, das reuniões diárias, das retrospectivas e das revisões de código.',
             'I took part in sprint planning, daily stand-ups, retrospectives and code reviews.'
           ]
+        ]
+      },
+      {
+        title: ['Design system', 'Design system'],
+        copy: [
+          [
+            'O guia da equipe define as cores, a escala tipográfica em Plus Jakarta Sans e o arredondamento dos cantos. Criei quatro componentes e suas variações para tarefas, respostas de tarefas, perguntas e ranking.',
+            'Our team’s style guide defines the color palette, a type scale using Plus Jakarta Sans and the corner radii. I built four components and their variants for tasks, task responses, questions and the leaderboard.'
+          ]
+        ],
+        figure: [
+          'taskee-design',
+          'Design system',
+          'Design system',
+          'Guia visual do Taskee com paleta de cores, hierarquia da fonte Plus Jakarta Sans e cinco opções de arredondamento dos cantos',
+          'Taskee style guide showing the color palette, Plus Jakarta Sans type scale and five corner radius options'
         ]
       }
     ]
