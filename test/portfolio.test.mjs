@@ -40,7 +40,7 @@ test('A soma dos dias confere com o total de cada ano', () => {
   }
 })
 
-test('As galerias da AGES incluem as telas, o guia visual e as duas wikis de arquitetura', async () => {
+test('Os projetos da AGES mantêm as galerias e só apontam para a wiki e o repositório', async () => {
   const html = render('pt', activity, '', false, commits)
   for (const [id, count] of [
     ['amores-fati', 4],
@@ -50,9 +50,11 @@ test('As galerias da AGES incluem as telas, o guia visual e as duas wikis de arq
     const files = Array.from(article.matchAll(/data-image="([^"]+)"/g), (match) => match[1])
     assert.equal(new Set(files).size, count)
     for (const file of files) assert.ok((await readFile(`public/images/${file}.webp`)).length)
-    assert.match(article, /wikis\/arquitetura/i)
-    assert.match(article, /class="technical"/)
-    assert.match(article, id === 'taskee' ? /Minhas primeiras telas em React Native/ : /Do Figma ao login/)
+    const urls = Array.from(article.matchAll(/href="(https:[^"]+)"/g), (match) => match[1])
+    assert.equal(urls.length, 2)
+    assert.match(urls[0], /wikis\/home$/)
+    assert.equal(urls[1], id === 'taskee' ? 'https://tools.ages.pucrs.br/taskee' : 'https://github.com/amores-fati')
+    assert.match(article, /<details class="architecture">/)
   }
   assert.match(html, /modelagem do banco de dados/)
   assert.match(html, /arquitetura hexagonal/)

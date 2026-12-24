@@ -44,18 +44,18 @@ export const engineering = {
     steps: [
       [
         'Next.js + React',
-        'O App Router organiza as páginas de alunos, empresas e administradores. Os serviços usam Axios para chamar a API REST. O React Query cuida do cache das consultas.',
-        'The App Router organizes pages for students, employers and administrators. A service layer calls the REST API with Axios, and React Query caches the results.'
+        'A interface reúne as áreas de alunos, empresas e administradores.',
+        'The web app has separate areas for students, employers and administrators.'
       ],
       [
         'NestJS',
-        'A API segue a arquitetura hexagonal. Os controladores HTTP chamam os casos de uso. O núcleo define as regras de negócio e os contratos que os adaptadores implementam para acessar o banco.',
-        'The API uses a hexagonal architecture. HTTP controllers call use cases in the core, which defines the business rules and the interfaces that database adapters implement.'
+        'A API usa arquitetura hexagonal para separar as regras de negócio do acesso ao banco e das rotas HTTP.',
+        'The API uses hexagonal architecture to keep business rules independent of database access and HTTP routes.'
       ],
       [
         'PostgreSQL + TypeORM',
-        'A tabela users guarda os dados comuns às contas. As tabelas de alunos, empresas e administradores usam o mesmo ID para ligar cada perfil à sua conta. As migrations do TypeORM registram as mudanças no esquema.',
-        'The users table stores shared account details. Separate tables for students, employers and administrators link each profile to its account by the same ID. TypeORM migrations track schema changes.'
+        'O banco relaciona os perfis dos usuários aos cursos, currículos e vagas.',
+        'The database links user profiles to courses, résumés and job openings.'
       ]
     ]
   },
@@ -64,18 +64,18 @@ export const engineering = {
     steps: [
       [
         'React Native + Expo',
-        'O Expo Router organiza as telas por arquivo. Os providers guardam o evento ativo e o tema. Os componentes compartilham cores e tipografia.',
-        'Expo Router maps files to screens. Providers hold the current event and theme. Components share colors and typography.'
+        'O aplicativo concentra os desafios e o ranking de cada evento.',
+        'Participants use the mobile app to take on challenges and follow the leaderboard.'
       ],
       [
         'React + TypeScript',
-        'No painel web, o TanStack Query gerencia as chamadas à API, o cache e os estados de carregamento e erro.',
-        'In the web dashboard, TanStack Query manages API calls, cached data, loading states and errors.'
+        'No painel web, os organizadores criam tarefas e avaliam as fotos enviadas.',
+        'Organizers use the web dashboard to create tasks and review photo submissions.'
       ],
       [
         'FastAPI + Firebase',
-        'A API em Python separa rotas, regras de negócio e acesso aos dados. O Firestore guarda as tarefas, o Storage recebe as fotos e o Auth cuida do acesso.',
-        'The Python API separates routes, business rules and data access. Firestore stores tasks, Storage holds photos and Auth manages sign-in.'
+        'O app e o painel compartilham uma API em Python. O Firebase cuida da autenticação, dos dados e das fotos.',
+        'The app and dashboard share a Python API. Firebase handles sign-in, data storage and photos.'
       ]
     ]
   }
