@@ -14,8 +14,6 @@ const glyphs = {
   folder:
     '<path fill-rule="evenodd" d="M0 2h6v1h2v1h7v1h1v8h-1v1H1v-1H0zm1.5 1.5v2h13V5h-7V4H5V3.5zm0 3.5v5.5h13V7z"/>',
   pin: '<path fill-rule="evenodd" d="M5 0h6v1h2v2h1v6h-1v2h-2v2h-1v1H9v2H7v-2H6v-1H5v-2H3V9H2V3h1V1h2zM6 4H5v3h1v1h4V7h1V4h-1V3H6z"/>',
-  pause: '<path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/>',
-  play: '<path d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z"/>',
   video:
     '<path fill-rule="evenodd" d="M0 3h11v2h2V4h1V3h2v10h-2v-1h-1v-1h-2v2H0zm2 2v6h7V5zm9 2v2h2v1h1V6h-1v1z"/>',
   globe:

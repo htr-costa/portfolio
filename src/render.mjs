@@ -144,6 +144,7 @@ export function render(lang, activity, site, live = false, commits = null) {
   <script defer src="main.js"></script>
   <script defer src="activity.js"></script>
   <script defer src="motion.js"></script>
+  <script defer src="guaiba.js"></script>
   <script defer src="deck.js"></script>
   <script defer src="resume.js"></script>
 </head>
@@ -181,10 +182,7 @@ export function render(lang, activity, site, live = false, commits = null) {
           </div>
         </div>
       </div>
-      <div class="place">
-        <div>${icon('pin')}<span>${text('Porto Alegre, RS, Brasil', 'Porto Alegre, RS, Brazil')}</span><span aria-hidden="true">·</span><time></time></div>
-        <button class="motion" type="button" aria-pressed="false" ${label('Pausar animações', 'Pause animations')}>${icon('pause')}${icon('play')}</button>
-      </div>
+      <div class="place">${icon('pin')}<span>${text('Porto Alegre, RS, Brasil', 'Porto Alegre, RS, Brazil')}</span><span aria-hidden="true">·</span><time></time></div>
     </section>
     <section class="wrap activity" aria-labelledby="github-title">
       <div class="activity-head">
