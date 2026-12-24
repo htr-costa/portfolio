@@ -1,3 +1,5 @@
+import { engineering } from './engineering.mjs'
+import { mark, technologyDeck } from './technology.mjs'
 import { icon } from './icons.mjs'
 import { projects } from './projects.mjs'
 import { job, navigation, profile, technologies } from './profile.mjs'
@@ -15,7 +17,7 @@ const descriptions = [
   'I’m a developer in Porto Alegre, Brazil. I intern at Brigada Militar and study Software Engineering at PUCRS. Explore my projects and experience.'
 ]
 
-export function render(lang, activity, site, live = false) {
+export function render(lang, activity, site, live = false, commits = null) {
   const en = Number(lang === 'en')
   const locale = en ? 'en' : 'pt-BR'
   const translate = (pt, english) => (en ? english : pt)
@@ -28,17 +30,18 @@ export function render(lang, activity, site, live = false) {
   const label = (...args) => attr('aria-label', ...args)
   const external = (url, content, style = '') =>
     `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer" class="${style}">${content}</a>`
-  const logo = `<a href="#inicio" class="logo" ${label('Heitor Costa Grivicich · Início', 'Heitor Costa Grivicich · Home')}>${icon('logo')}</a>`
+  const logo = `<a href="#inicio" class="logo" ${label('Heitor Costa Grivicich · Início', 'Heitor Costa Grivicich · Home')}>Htr<span class="brand-stop">.</span></a>`
   const languages = `<div class="languages" role="group" ${label('Idioma', 'Language')}>
     <button type="button" data-lang="pt-BR" lang="pt-BR" aria-pressed="${!en}" aria-label="Português">PT</button>
     <span aria-hidden="true">/</span>
     <button type="button" data-lang="en" lang="en" aria-pressed="${!!en}" aria-label="English">EN</button>
   </div>`
-  const download = `<a class="resume" ${attr('href', ...resume)} download>${icon('download')}${text('Currículo', 'Résumé')}</a>`
+  const resumeButton = `<button class="resume open-resume" type="button" aria-haspopup="dialog">${icon('page')}${text('Currículo', 'Résumé')}</button>`
+  const download = `<a class="resume" ${attr('href', ...resume)} download>${icon('download')}${text('Baixar PDF', 'Download PDF')}</a>`
   const heading = (pt, english) =>
     `<h2>${text(pt, english)}<span class="period" aria-hidden="true"></span></h2>`
-  const stack = (items) =>
-    `<ul class="stack">${items.map((item) => `<li>${Array.isArray(item) ? text(...item) : escape(item)}</li>`).join('')}</ul>`
+  const stack = (items, logos = true) =>
+    `<ul class="stack">${items.map((item) => `<li>${logos ? mark(item) : ''}${Array.isArray(item) ? text(...item) : escape(item)}</li>`).join('')}</ul>`
 
   function projectLink(project) {
     const [first] = project.images || []
@@ -49,14 +52,22 @@ export function render(lang, activity, site, live = false) {
     </div>`
       : ''
     return `<article class="project ${first ? 'feature' : 'academic'}">
+      ${image}
       <div class="project-info">
-        <div class="eyebrow">${icon(project.icon)}${text(...project.kind)}</div>
+        <div class="eyebrow">${icon(project.icon)}${text(...project.kind)} <span class="date">${text(...project.period)}</span></div>
         <h3><a href="#${project.id}" data-project="${project.id}" aria-haspopup="dialog">${escape(project.name)}</a></h3>
         <p>${text(...project.intro)}</p>
         ${stack(project.stack)}
         <span class="read-more">${text('Ver projeto', 'View project')}${icon('plus')}</span>
-      </div>${image}
+      </div>
     </article>`
+  }
+
+  function techNotes(id) {
+    const { title, steps } = engineering[id]
+    return `<section class="technical"><h3>${text(...title)}</h3>
+      <dl>${steps.map(([name, pt, en]) => `<div><dt>${mark(name.split(' + ')[0])}${name}</dt><dd>${text(pt, en)}</dd></div>`).join('')}</dl>
+    </section>`
   }
 
   function gallery(images) {
@@ -89,6 +100,7 @@ export function render(lang, activity, site, live = false) {
       ${project.images ? gallery(project.images) : ''}
       <div class="narrative">
         ${project.sections.map(({ title, copy }) => `<section><h3>${text(...title)}</h3>${copy.map((row) => `<p>${text(...row)}</p>`).join('')}</section>`).join('')}
+        ${techNotes(project.id)}
         <div class="sources">
           ${project.links.map(([url, pt, english]) => external(url, text(pt, english))).join('')}
         </div>
@@ -107,7 +119,7 @@ export function render(lang, activity, site, live = false) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-other="${titles[1 - en]}">${titles[en]}</title>
   <meta name="description" ${attr('content', ...descriptions)}>
-  <meta name="theme-color" content="#0a0918">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:locale" ${attr('content', 'pt_BR', 'en_US')}>
   <meta property="og:title" ${attr('content', ...titles)}>
@@ -127,13 +139,16 @@ export function render(lang, activity, site, live = false) {
   }
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/orla.webp" as="image">
+  <link rel="preload" href="images/guaiba.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script defer src="main.js"></script>
   <script defer src="activity.js"></script>
-  <script defer src="sunset.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="deck.js"></script>
+  <script defer src="resume.js"></script>
 </head>
 <body>
+  <div class="opening" aria-hidden="true"><div class="wordmark"><span>H</span><span class="vowels">ei</span><span>t</span><span class="vowels">o</span><span>r</span><span class="brand-stop">.</span></div></div>
   <a class="skip" href="#principal">${text('Pular para o conteúdo', 'Skip to content')}</a>
   <header class="masthead">
     <div class="wrap topbar">
@@ -142,20 +157,20 @@ export function render(lang, activity, site, live = false) {
         ${navigation.map(([id, pt, english]) => `<a href="#${id}">${text(pt, english)}</a>`).join('')}
       </nav>
       <div class="actions">
-        ${languages}${download}
+        ${languages}${resumeButton}
         <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">${icon('menu')}${icon('close')}</button>
       </div>
     </div>
   </header>
   <main id="principal">
-    <section class="hero" id="inicio" aria-labelledby="name">
+    <section class="wrap hero" id="inicio" aria-labelledby="name">
       <div class="landscape" aria-hidden="true">
-        <img src="images/orla.webp" width="1921" height="819" alt="" fetchpriority="high">
+        <img src="images/guaiba.webp" width="1536" height="1024" alt="" fetchpriority="high">
         <canvas></canvas>
       </div>
-      <div class="wrap intro">
-        <div class="role">${icon('terminal')}${text('Desenvolvedor', 'Software developer')}</div>
-        <h1 id="name">Heitor Costa<br>Grivicich<span class="cursor" aria-hidden="true"></span></h1>
+      <div class="intro">
+        <div class="role">${icon('code')}${text('Desenvolvedor', 'Software developer')}</div>
+        <h1 id="name">Heitor Costa<br>Grivicich<span class="brand-stop" aria-hidden="true">.</span></h1>
         <p>${text('Estagio em TI na', 'I’m an IT intern at')} <strong>${text('Brigada Militar do RS', 'Brigada Militar')}</strong> ${text('e estudo Engenharia de Software na', 'and a Software Engineering student at')} <strong>PUCRS</strong>.</p>
         <div class="hero-links">
           <a class="primary" href="#projetos">${icon('folder')}${text('Ver projetos', 'View projects')}</a>
@@ -166,7 +181,7 @@ export function render(lang, activity, site, live = false) {
           </div>
         </div>
       </div>
-      <div class="wrap place">
+      <div class="place">
         <div>${icon('pin')}<span>${text('Porto Alegre, RS, Brasil', 'Porto Alegre, RS, Brazil')}</span><span aria-hidden="true">·</span><time></time></div>
         <button class="motion" type="button" aria-pressed="false" ${label('Pausar animações', 'Pause animations')}>${icon('pause')}${icon('play')}</button>
       </div>
@@ -174,6 +189,7 @@ export function render(lang, activity, site, live = false) {
     <section class="wrap activity" aria-labelledby="github-title">
       <div class="activity-head">
         <h2 id="github-title">${icon('github')}${external(profile.github, text('Atividade no GitHub', 'GitHub activity'))}</h2>
+        <a class="commit-total" href="https://github.com/search?q=author%3Ahtr-costa&amp;type=commits" target="_blank" rel="noopener noreferrer" ${commits === null ? 'hidden' : ''}>${icon('commit')}<strong>${commits ?? ''}</strong>${text('commits públicos no total', 'all-time public commits')}</a>
         <div class="year-picker">
           <select ${label('Ano de contribuições', 'Contribution year')}>${activity.map(({ year }) => `<option>${year}</option>`).join('')}</select>${icon('down')}
         </div>
@@ -204,7 +220,7 @@ export function render(lang, activity, site, live = false) {
         <div class="org">Brigada Militar do Rio Grande do Sul</div>
         <p class="sub">${text('Setor de convênios do Comando Geral', 'Grant Management Division · General Command, Rio Grande do Sul State Military Police')}</p>
         ${job.map((row) => `<p>${text(...row)}</p>`).join('')}
-        ${stack(['PHP', 'JavaScript', 'HTML', 'CSS', ['Sem framework', 'No framework']])}
+        ${stack(['PHP', 'JavaScript', 'HTML', 'CSS', ['Sem framework', 'No framework']], false)}
       </div>
     </section>
     <section class="wrap block split" id="formacao">
@@ -224,11 +240,15 @@ export function render(lang, activity, site, live = false) {
         </div>
       </div>
     </section>
-    <section class="wrap block split" id="tecnologias">
+    <section class="wrap block tech" id="tecnologias">
       ${heading('Tecnologias', 'Tech stack')}
-      <div class="toolbox">
+      ${technologyDeck(text, label, icon)}
+      <details class="all-tools">
+        <summary>${text('Todas as tecnologias e práticas', 'All technologies and practices')}${icon('plus')}</summary>
+        <div class="toolbox">
         ${technologies.map(([title, items]) => `<div><h3>${text(...title)}</h3>${stack(items)}</div>`).join('')}
       </div>
+      </details>
     </section>
   </main>
   <footer id="contato">
@@ -236,12 +256,27 @@ export function render(lang, activity, site, live = false) {
       <div class="eyebrow">${icon('terminal')}${text('Contato', 'Contact')}</div>
       <div class="address"><a href="mailto:${profile.email}">${profile.email}</a><button class="copy" ${label('Copiar e-mail', 'Copy email address')}>${icon('copy')}</button><span role="status"></span></div>
       <div class="footer-links">
-        ${external(profile.github, icon('github') + 'GitHub')}${external(profile.linkedin, icon('linkedin') + 'LinkedIn')}${download}
+        ${external(profile.github, icon('github') + 'GitHub')}${external(profile.linkedin, icon('linkedin') + 'LinkedIn')}${resumeButton}
       </div>
-      <p>${text('Quando não estou programando, gosto de jogar Counter-Strike e Minecraft.', 'When I’m away from my code, I like playing Counter-Strike and Minecraft.')}</p>
       <div class="footbar">${logo}<a href="#inicio">${text('Voltar ao início', 'Back to top')}</a></div>
     </div>
   </footer>
+  <dialog class="cv" aria-labelledby="cv-title">
+    <div class="dialog-head">
+      <h2 class="case-label" id="cv-title">${icon('page')}${text('Currículo', 'Résumé')}</h2>
+      ${languages}${download}
+      <button class="close" ${label('Fechar currículo', 'Close résumé')}>${icon('close')}</button>
+    </div>
+    <div class="pdf-viewport" tabindex="0" role="region" ${label('Leitura do currículo', 'Résumé preview')}>
+      <div class="paper" role="img" ${label('Currículo de Heitor Costa Grivicich', 'Heitor Costa Grivicich’s résumé')}></div>
+      <div class="pdf-text sr-only"></div>
+    </div>
+    <div class="zoom-tools">
+      <button data-zoom="-1" ${label('Diminuir zoom', 'Zoom out')}>−</button>
+      <button data-zoom="0" ${label('Ajustar à largura', 'Fit to width')}>100%</button>
+      <button data-zoom="1" ${label('Aumentar zoom', 'Zoom in')}>+</button>
+    </div>
+  </dialog>
   <dialog class="case">
     <div class="dialog-head">
       <span class="case-label">${icon('folder')} ${text('Projetos', 'Projects')}</span>

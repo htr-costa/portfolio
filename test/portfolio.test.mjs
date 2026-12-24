@@ -3,9 +3,30 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { render } from '../src/render.mjs'
 import { projects } from '../src/projects.mjs'
-import { getYear } from '../src/github.mjs'
+import { getYear, publicCommits } from '../src/github.mjs'
+import { engineering } from '../src/engineering.mjs'
+import { marks } from '../src/technology.mjs'
 
 const activity = JSON.parse(await readFile('src/activity.json', 'utf8'))
+const { commits } = JSON.parse(await readFile('src/commits.json', 'utf8'))
+
+test('O total de commits ignora a seleção de ano e rejeita buscas incompletas', async (t) => {
+  const mock = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ total_count: commits, incomplete_results: false })
+  )
+  assert.equal(await publicCommits(), commits)
+  const url = new URL(mock.mock.calls[0].arguments[0])
+  assert.equal(url.searchParams.get('q'), 'author:htr-costa')
+  mock.mock.mockImplementation(async () => Response.json({ total_count: 1, incomplete_results: true }))
+  await assert.rejects(publicCommits(), /incompleta/)
+})
+
+test('Todos os cartões têm ícones locais e cada projeto tem notas técnicas', async () => {
+  for (const name of new Set(Object.values(marks))) {
+    assert.match(await readFile('public/marks/' + name + '.svg', 'utf8'), /^<svg/)
+  }
+  for (const project of projects) assert.ok(engineering[project.id].steps.length)
+})
 
 test('A soma dos dias confere com o total de cada ano', () => {
   for (const { year, days, total, end } of activity) {
@@ -26,7 +47,9 @@ test('O calendário rejeita respostas parciais do GitHub', async (t) => {
 
 for (const language of ['pt', 'en']) {
   test(`A versão ${language} traz todos os projetos e o currículo correspondente`, async () => {
-    const html = render(language, activity, 'https://example.org/')
+    const html = render(language, activity, 'https://example.org/', false, commits)
+    assert.ok(html.includes('<strong>' + commits + '</strong>'))
+    assert.ok(html.includes('<dialog class="cv"'))
     assert.equal((html.match(/data-case="/g) || []).length, 4)
     for (const project of projects) {
       assert.ok(html.includes(`data-case="${project.id}"`))

@@ -1,5 +1,8 @@
 const glyphs = {
-  logo: '<path d="M0 0h3v5h5v1h2v8H7V8H3v6H0zM14 2h3v3h4v3h-4v3h4v3h-5v-1h-2V8h-2V5h2zM24 5h3v2h1V6h1V5h5v3h-5v1h-2v5h-3z"/><path fill="var(--accent)" d="M36 11h10v3H36z"/>',
+  code: '<path d="m5 4-4 4 4 4M11 4l4 4-4 4M9.5 1 6.5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  commit:
+    '<g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="3.6"/><path d="M0 8h4.5M11.5 8H16"/></g>',
+  page: '<path d="M3 1h6l4 4v10H3zM9 1v4h4M5.3 8h5.4m-5.4 3h4" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" fill="none"/>',
   github:
     '<path d="M12 .7a11.55 11.55 0 0 0-3.65 22.51c.58.1.79-.25.79-.56v-2.18c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.71 1.25 3.37.95.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.11-.12-.3-.52-1.48.11-3.07 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.44-2.7 5.42-5.28 5.7.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/>',
   linkedin:
@@ -31,7 +34,6 @@ const glyphs = {
 }
 
 export function icon(name) {
-  const box =
-    name === 'logo' ? '46 14' : ['github', 'linkedin', 'mail'].includes(name) ? '24 24' : '16 16'
+  const box = ['github', 'linkedin', 'mail'].includes(name) ? '24 24' : '16 16'
   return `<svg aria-hidden="true" class="icon i-${name}" viewBox="0 0 ${box}" fill="currentColor">${glyphs[name]}</svg>`
 }

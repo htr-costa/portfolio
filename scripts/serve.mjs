@@ -7,6 +7,7 @@ const root = resolve('dist')
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',
+  '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',

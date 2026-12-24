@@ -41,3 +41,16 @@ export async function getYear(year, today) {
   }
   return { year, end, total, days: Object.fromEntries(Object.entries(days).sort()) }
 }
+
+export async function publicCommits() {
+  const url = 'https://api.github.com/search/commits?q=author%3Ahtr-costa&per_page=1'
+  const response = await fetch(url, {
+    headers: { 'User-Agent': 'htr-costa-portfolio', Accept: 'application/vnd.github+json' },
+    signal: AbortSignal.timeout(10000)
+  })
+  if (!response.ok) throw new Error(`GitHub: HTTP ${response.status}`)
+  const { total_count, incomplete_results } = await response.json()
+  if (incomplete_results !== false || !Number.isSafeInteger(total_count) || total_count < 0)
+    throw new Error('Contagem incompleta')
+  return total_count
+}

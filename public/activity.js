@@ -137,7 +137,12 @@
   async function refresh() {
     const response = await fetch('/api/activity', { signal: AbortSignal.timeout(14000) })
     if (!response.ok) return
-    const latest = await response.json()
+    const { years: latest, commits } = await response.json()
+    if (Number.isSafeInteger(commits) && commits >= 0) {
+      const badge = document.querySelector('.commit-total')
+      badge.querySelector('strong').textContent = String(commits)
+      badge.hidden = false
+    }
     if (!Array.isArray(latest) || !latest[0]?.days || latest[0].end < data[0].end) return
     if (calendar.contains(document.activeElement) || !tooltip.hidden) return
     const selected = picker.value

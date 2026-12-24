@@ -144,6 +144,16 @@ export const projects = [
     links: [
       [ages, 'Organização no GitHub', 'GitHub organization'],
       [
+        ages + '/hub-frontend/commit/c4fe217384f1c9a3776ddb985e17c627a5ed7af6',
+        'Código do formulário',
+        'Form changes'
+      ],
+      [
+        ages + '/hub-backend/commit/c8ad521216b404caadee1d230267aee5fb747fa5',
+        'Código da API',
+        'API changes'
+      ],
+      [
         ages + '/hub-frontend/commits?author=htr-costa',
         'Meus commits no front-end',
         'My frontend commits'
@@ -193,7 +203,14 @@ export const projects = [
       'Meu primeiro projeto na AGES. Em uma equipe de 16 pessoas, desenvolvemos um app que transforma tarefas de eventos em desafios com ranking.',
       'My first project at AGES. I worked on a team of 16 to turn event activities into challenges with a leaderboard.'
     ],
-    links: [['https://tools.ages.pucrs.br/taskee', 'Ver na AGES', 'View on AGES']],
+    links: [
+      ['https://tools.ages.pucrs.br/taskee', 'Ver na AGES', 'View on AGES'],
+      [
+        'https://tools.ages.pucrs.br/taskee/taskee_wiki/-/wikis/Arquitetura',
+        'Wiki de arquitetura',
+        'Architecture wiki'
+      ]
+    ],
     sections: [
       {
         title: ['O que construímos em equipe', 'What we built as a team'],
