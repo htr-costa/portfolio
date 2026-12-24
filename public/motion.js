@@ -6,7 +6,7 @@
   const word = opening.querySelector('.wordmark')
   const logo = document.querySelector('.masthead .logo')
   const ease = 'cubic-bezier(.72,0,.15,1)'
-  const logoHold = 600
+  const logoHold = 360
   const stopOpening = () => {
     opening.remove()
     root.classList.remove('animating')
@@ -41,7 +41,7 @@
           { opacity: 0, transform: 'translateY(-.45em)', offset: 0.58 },
           { width: '0px', opacity: 0, transform: 'translateY(-.45em)' }
         ],
-        { delay: 260 + i * 60, duration: 720, easing: 'cubic-bezier(.56,0,.22,1)', fill: 'forwards' }
+        { delay: 240 + i * 50, duration: 600, easing: 'cubic-bezier(.56,0,.22,1)', fill: 'forwards' }
       )
     )
     await Promise.all(folds.map((animation) => animation.finished))
