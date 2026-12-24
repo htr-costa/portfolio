@@ -185,13 +185,12 @@ export function render(lang, activity, site, live = false, commits = null) {
       <div class="hero-copy">
         <div class="role">${icon('code')}${text('Desenvolvedor', 'Software developer')}</div>
         <h1 id="name">Heitor Costa<br>Grivicich<span class="brand-stop" aria-hidden="true">.</span></h1>
-        <p>${text('Estagio em TI na', 'I’m an IT intern at')} <strong>${text('Brigada Militar do RS', 'Brigada Militar')}</strong> ${text('e estudo Engenharia de Software na', 'and a Software Engineering student at')} <strong>PUCRS</strong>.</p>
+        <p>${text('Estudante de Engenharia de Software na', 'Software engineering student at')} <strong>PUCRS</strong> ${text('e Estagiário de TI na', 'and IT intern at the')} <strong>Brigada Militar</strong>.</p>
         <div class="hero-links">
           <a class="primary" href="#projetos">${icon('folder')}${text('Ver projetos', 'View projects')}</a>
           <div class="socials">
             ${external(profile.github, icon('github') + '<span class="sr-only">GitHub</span>')}
             ${external(profile.linkedin, icon('linkedin') + '<span class="sr-only">LinkedIn</span>')}
-            <a href="mailto:${profile.email}" aria-label="E-mail">${icon('mail')}</a>
           </div>
         </div>
       </div>
