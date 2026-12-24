@@ -36,43 +36,36 @@ export const projects = [
         'Vertical export with the webcam above the gameplay'
       ]
     ],
-    links: [
-      [repo, 'Versões no GitHub', 'GitHub releases'],
-      [repo + '/blob/main/README.md', 'Ler README.md', 'Read README.md']
-    ],
+    links: [[repo, 'Repositório', 'Repository']],
     sections: [
       {
         title: ['Do clipe ao vídeo vertical', 'From stream clip to vertical video'],
         copy: [
           [
-            'Ele arrasta o clipe para o app e marca a área da webcam. O vídeo já sai em 1080 × 1920. Se quiser ajustar alguma coisa, pode cortar trechos na linha do tempo, inserir textos e legendas ou adicionar música.',
-            'He drops a clip into the app and marks the webcam area. That’s enough to export a 1080 × 1920 video. For finer edits, he can trim the clip on a timeline, add text and captions, or bring in music.'
+            'Depois de importar o clipe, o usuário delimita a área da webcam e escolhe o layout que prefere. O vídeo já sai em 1080 × 1920. No editor integrado, dá para cortar trechos na linha do tempo e adicionar trilhas sonoras, efeitos, GIFs, textos e legendas.',
+            'Once you import a clip, you select the webcam area and choose a layout. The app exports a 1080 × 1920 video. You can also use the built-in editor to trim footage on the timeline and add music, effects, GIFs, text and captions.'
           ],
           [
-            'Ainda não divulguei o app. Por enquanto, esse amigo é a única pessoa que usa e testa o que eu faço. Foi vendo como ele edita que descobri quais etapas valia a pena simplificar.',
-            'I haven’t announced the app yet. So far, that friend is my only user and tester. Watching him edit showed me which steps were worth simplifying.'
+            'O app ainda está em desenvolvimento e não foi divulgado. Por enquanto, só os participantes do beta têm acesso. Uso o feedback que recebo deles para melhorar o editor a cada versão.',
+            'The app is still in development and hasn’t been announced publicly. Only beta testers have access for now. I use their ongoing feedback to improve the editor with each release.'
           ]
         ]
       },
       {
-        title: ['A prévia e o arquivo final', 'Matching the preview to the export'],
+        title: ['Exportação do arquivo final', 'Exporting the finished video'],
         copy: [
           [
-            'Desenho a prévia em TypeScript. Na exportação, uso Rust e FFmpeg para montar o vídeo. Os dois lados calculam a posição de cada elemento. Para garantir que o resultado fique igual ao que aparece no editor, testo os dois cálculos com os mesmos valores.',
-            'I draw the preview in TypeScript and assemble the final video in Rust with FFmpeg. Both sides calculate where each element goes. I run the same inputs through both sets of calculations to make sure the export matches the editor.'
+            'Uso Rust e FFmpeg para montar o vídeo final. Na exportação, o FFmpeg combina a webcam e o jogo no layout escolhido, aplica os cortes e sincroniza o áudio com as imagens. O resultado é um único arquivo vertical, pronto para publicar no TikTok, no Reels ou no Shorts.',
+            'I use Rust and FFmpeg to render the final video. FFmpeg combines the webcam and gameplay in the selected layout, applies the cuts and syncs the audio. The result is a single vertical video ready to share on TikTok, Reels or Shorts.'
           ]
         ]
       },
       {
-        title: ['Meu primeiro atualizador para Windows', 'Shipping my first Windows app'],
+        title: ['Atualizações automáticas', 'Automatic updates'],
         copy: [
           [
             'Quando sai uma versão nova, o app avisa, instala a atualização em silêncio e reabre sozinho. Ele só aceita pacotes assinados com a minha chave.',
-            'The app lets the user know when an update is ready, installs it quietly and restarts on its own. It only accepts packages signed with my key.'
-          ],
-          [
-            'Depois que publico uma versão, o GitHub ainda pode servir a anterior por alguns minutos. Fiz o script de lançamento esperar até o endereço de download responder com a versão nova.',
-            'For a few minutes after a release, GitHub can still serve the previous version. I made the release script wait until the download URL returns the new one.'
+            'When a new version is available, the app notifies you, installs the update in the background and restarts automatically. It only accepts packages signed with my key.'
           ]
         ]
       }
@@ -201,7 +194,7 @@ export const projects = [
     kind: ['Equipe · AGES', 'Team project · AGES'],
     period: ['Jul. 2025 – dez. 2025', 'Jul 2025 – Dec 2025'],
     status: ['Projeto acadêmico concluído', 'Completed academic project'],
-    stack: ['React Native', 'React', 'TypeScript', 'Figma'],
+    stack: ['React Native', 'React', 'TypeScript', 'Python', 'Figma'],
     intro: [
       'Trabalhei junto de uma equipe de 16 pessoas no Taskee, um aplicativo de gamificação voltado para eventos, com objetivo de aumentar o engajamento de participantes através de desafios interativos, tarefas e disputas por ranking.',
       'I worked on a team of 16 building Taskee, an app designed to get people more involved at events through interactive challenges, tasks and a competitive leaderboard.'

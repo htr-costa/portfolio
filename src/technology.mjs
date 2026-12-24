@@ -17,6 +17,7 @@ export const marks = {
   Figma: 'figma',
   Java: 'java',
   PHP: 'php',
+  Python: 'python',
   HTML: 'html-5',
   CSS: 'css-3',
   'Node.js': 'nodejs-icon',
@@ -37,13 +38,13 @@ export const deck = [
   ],
   [
     'TypeScript',
-    'Calculo onde a câmera e o jogo aparecem na prévia de cada clipe.',
-    'I calculate where the webcam and gameplay appear in each clip preview.'
+    'Desenvolvi a prévia vertical e a seleção da webcam no editor de clipes.',
+    'I built the vertical preview and webcam selection tools in the clip editor.'
   ],
   [
     'Rust',
-    'Monto o vídeo com FFmpeg e testo as posições com os mesmos dados da prévia.',
-    'I assemble videos with FFmpeg and test positioning against the same inputs as the preview.'
+    'Uso Rust para controlar a exportação de vídeos com FFmpeg no Windows.',
+    'I use Rust to manage video exports with FFmpeg on Windows.'
   ],
   [
     'Tauri',

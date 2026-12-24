@@ -1,16 +1,16 @@
 export const engineering = {
   'streamers-best-friend': {
-    title: ['Como o vídeo é montado', 'How the export works'],
+    title: ['Por dentro do aplicativo', 'Inside the app'],
     steps: [
       [
         'React + TypeScript',
-        'Na prévia, calculo o recorte da câmera e a posição das duas imagens no quadro vertical.',
-        'In the preview, I calculate the webcam crop and position both images in the vertical frame.'
+        'A interface reúne a seleção da webcam, a prévia vertical e a linha do tempo.',
+        'The interface brings together webcam selection, the vertical preview and the timeline.'
       ],
       [
         'Tauri + Rust',
-        'No Windows, o código em Rust refaz os cálculos. Uso as mesmas entradas nos testes dos dois lados.',
-        'On Windows, my Rust code repeats the calculations. Both test suites use the same inputs.'
+        'O Tauri conecta o editor em React ao código em Rust que controla a exportação no Windows.',
+        'Tauri connects the React editor to the Rust code that manages exports on Windows.'
       ],
       [
         'FFmpeg',
