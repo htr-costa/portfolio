@@ -53,7 +53,7 @@
     return new Promise((resolve) => {
       function tick(now) {
         if (!opening.isConnected) return resolve()
-        const p = (now - start) / 440
+        const p = (now - start) / 555
         vowels.forEach((group, i) => {
           const k = smooth((p - i * 0.025) / 0.35)
           const x = i ? 176 : 62
@@ -81,7 +81,7 @@
         { opacity: 1, transform: 'none', offset: 0.53 },
         { opacity: 1, transform: 'none' }
       ],
-      { duration: 470, easing: 'linear' }
+      { duration: 495, easing: 'linear' }
     ).finished
     if (!opening.isConnected) return
     await drawSignature()
@@ -101,7 +101,7 @@
         { clipPath: 'polygon(0 -100vw, 100% -100vw, 100% calc(100% + 80vw), 0 100%)' },
         { clipPath: 'polygon(0 -100vw, 100% -100vw, 100% 0%, 0 -80vw)' }
       ],
-      { delay: 215, duration: 265, easing: 'ease-in-out', fill: 'forwards' }
+      { delay: 215, duration: 283, easing: 'ease-in-out', fill: 'forwards' }
     ).finished
     if (!opening.isConnected) return
     curtain.remove()
@@ -112,7 +112,7 @@
     const y = dest.top + dest.height / 2 - rect.top - rect.height / 2
     opening.animate([{ backgroundColor: '#fff' }, { backgroundColor: '#ffffff00' }], {
       delay: 45,
-      duration: 430,
+      duration: 458,
       easing: 'ease-in-out',
       fill: 'forwards'
     })
@@ -121,7 +121,7 @@
         { transform: 'none' },
         { transform: `translate(${x}px,${y}px) scale(${dest.width / rect.width})` }
       ],
-      { duration: 500, easing: ease, fill: 'forwards' }
+      { duration: 530, easing: ease, fill: 'forwards' }
     ).finished
   }
 
