@@ -115,7 +115,7 @@ export function render(lang, activity, site, live = false, commits = null) {
       ${gallery(project)}
       <div class="narrative">
         ${project.sections.map(({ title, copy, figure }) => `<section><h3>${text(...title)}</h3>${copy.map((row) => `<p>${text(...row)}</p>`).join('')}${figure ? still(figure, false) : ''}</section>`).join('')}
-        ${['amores-fati', 'taskee'].includes(project.id) ? `<details class="architecture"><summary>${text('Ver arquitetura', 'View architecture')}${icon('plus')}</summary>${techNotes(project.id)}</details>` : techNotes(project.id)}
+        ${techNotes(project.id)}
         <div class="sources">
           ${project.links.map(([url, pt, english]) => external(url, text(pt, english))).join('')}
         </div>

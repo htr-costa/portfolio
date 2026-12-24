@@ -54,7 +54,8 @@ test('Os projetos da AGES mantêm as galerias e só apontam para a wiki e o repo
     assert.equal(urls.length, 2)
     assert.match(urls[0], /wikis\/home$/)
     assert.equal(urls[1], id === 'taskee' ? 'https://tools.ages.pucrs.br/taskee' : 'https://github.com/amores-fati')
-    assert.match(article, /<details class="architecture">/)
+    assert.match(article, /<section class="technical">/)
+    assert.doesNotMatch(article, /<details/)
   }
   assert.match(html, /modelagem do banco de dados/)
   assert.match(html, /arquitetura hexagonal/)
