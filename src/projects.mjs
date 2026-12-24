@@ -130,15 +130,15 @@ export const projects = [
     name: 'Amores Fati',
     icon: 'branch',
     kind: ['Equipe · AGES', 'Team project · AGES'],
-    period: ['1º semestre de 2026', 'First half of 2026'],
+    period: ['Fev. 2026 – jun. 2026', 'Feb 2026 – Jun 2026'],
     status: [
       'Projeto acadêmico · Código público para consulta',
       'Academic project · Publicly readable code'
     ],
-    stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Jest'],
+    stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Jest', 'Figma'],
     intro: [
-      'Na AGES, desenvolvemos uma plataforma para o Instituto Amores Fati. Nela, os alunos se inscrevem em cursos e montam seus currículos. As empresas publicam vagas.',
-      'At AGES, we built a platform for Instituto Amores Fati where students can enroll in courses and build résumés, and employers can post jobs.'
+      'Desenvolvi junto de uma equipe ágil na Agência Experimental de Engenharia de Software uma plataforma para o Instituto Amores Fati. Nela, os alunos se inscrevem em cursos e montam seus currículos ao mesmo tempo que empresas publicam vagas e encontram candidatos.',
+      'I worked on an agile team at the Experimental Software Engineering Agency (AGES) to build a platform for Instituto Amores Fati. Students can enroll in courses and build their résumés, while employers can post jobs and find candidates.'
     ],
     images: [
       [
@@ -176,15 +176,19 @@ export const projects = [
     ],
     sections: [
       {
-        title: ['Da interface ao banco de dados', 'From the interface to the database'],
+        title: ['Minha participação no projeto', 'My role in the project'],
         copy: [
           [
-            'Comecei no Figma, com os protótipos de acesso à plataforma. Depois, desenvolvi as telas de login, escolha do tipo de cadastro e recuperação de senha em React.',
-            'I started by prototyping the sign-in experience in Figma. I then built the React screens for signing in, choosing an account type and resetting a password.'
+            'Comecei desenhando os protótipos da plataforma no Figma. Em paralelo, participei da modelagem do banco de dados, discutindo com a equipe como organizar e relacionar as informações do sistema.',
+            'I started by prototyping the platform in Figma. At the same time, I helped design the database, working with the team to decide how to organize the data and define relationships between records.'
           ],
           [
-            'Na edição do currículo, trabalhei tanto no front-end quanto no back-end. Implementei a opção de incluir um vídeo de apresentação e participei das decisões da equipe sobre a modelagem do banco de dados.',
-            'I worked on both the frontend and backend of the résumé editor. I added support for video introductions and helped the team design the database.'
+            'Na etapa de desenvolvimento, implementei o fluxo completo de login na interface, incluindo a escolha do tipo de cadastro e a recuperação de senha.',
+            'I then built the full sign-in flow on the frontend, including account type selection and password recovery.'
+          ],
+          [
+            'Depois, ajudei a equipe a criar o editor de currículos dos alunos. Fiquei responsável por integrar o vídeo de apresentação ao currículo, tanto no front-end quanto no back-end.',
+            'Next, I helped the team build the student résumé editor. I implemented video introductions across the frontend and backend.'
           ]
         ]
       }
@@ -195,12 +199,12 @@ export const projects = [
     name: 'Taskee',
     icon: 'cup',
     kind: ['Equipe · AGES', 'Team project · AGES'],
-    period: ['2025', '2025'],
+    period: ['Jul. 2025 – dez. 2025', 'Jul 2025 – Dec 2025'],
     status: ['Projeto acadêmico concluído', 'Completed academic project'],
     stack: ['React Native', 'React', 'TypeScript', 'Figma'],
     intro: [
-      'No meu primeiro projeto na AGES, trabalhei com uma equipe de 16 pessoas em um app que transforma atividades de eventos em desafios. Os participantes enviam fotos e disputam posições no ranking.',
-      'For my first project at AGES, I worked on a team of 16 building an app that turns event activities into challenges. Participants submit photos and compete for a place on the leaderboard.'
+      'Trabalhei junto de uma equipe de 16 pessoas no Taskee, um aplicativo de gamificação voltado para eventos, com objetivo de aumentar o engajamento de participantes através de desafios interativos, tarefas e disputas por ranking.',
+      'I worked on a team of 16 building Taskee, an app designed to get people more involved at events through interactive challenges, tasks and a competitive leaderboard.'
     ],
     gallery: 'phones',
     images: [
@@ -239,15 +243,15 @@ export const projects = [
     ],
     sections: [
       {
-        title: ['Do Figma ao React Native', 'From Figma to React Native'],
+        title: ['Meu primeiro projeto na AGES', 'My first project at AGES'],
         copy: [
           [
-            'Ajudei a desenhar os primeiros protótipos e depois passei a desenvolver o aplicativo. Implementei o login, a entrada nos eventos por código e a integração da programação de refeições com a API.',
-            'I helped design the early prototypes, then moved on to building the mobile app. I implemented sign-in, joining events by code and fetching meal schedules from the API.'
+            'Foi no Taskee que usei o Figma e o React Native pela primeira vez. Ajudei a equipe a prototipar o aplicativo e depois desenvolvi as telas de login e de entrada nos eventos por código.',
+            'Taskee was my first experience with Figma and React Native. I helped prototype the app, then built the screens participants use to sign in and join an event with a code.'
           ],
           [
-            'Também criei quatro componentes reutilizáveis para o design system da equipe, usados nas tarefas, nas perguntas e respostas e no ranking.',
-            'I also built four reusable components for the team’s design system, covering tasks, questions, answers and the leaderboard.'
+            'Também criei quatro componentes reutilizáveis para o design system da equipe. Eles aparecem nos desafios, nas perguntas e respostas e no ranking. Na programação do evento, integrei a lista de refeições à API.',
+            'I also built four reusable components for the team’s design system, covering tasks, questions, answers and the leaderboard. I connected the meal schedule to the event API.'
           ]
         ],
         figure: [

@@ -1619,7 +1619,7 @@ dialog[open] {
     font-size: 0.73rem;
   }
   .project .date {
-    display: none;
+    font-size: 0.76rem;
   }
   .project p,
   .narrative p,
@@ -1774,9 +1774,6 @@ dialog[open] {
   }
   .eyebrow {
     font-size: 0.84rem;
-  }
-  .project .date {
-    display: inline;
   }
   .project .eyebrow,
   .eyebrow .date {
@@ -1947,7 +1944,10 @@ dialog[open] {
   .socials {
     gap: 0.1rem;
   }
-  .project .date,
+  .project .eyebrow .date {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
   .cv .case-label .icon {
     display: none;
   }
