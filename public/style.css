@@ -326,7 +326,7 @@ nav a.current,
   background: white;
   z-index: 1000;
   pointer-events: none;
-  animation: uncover 0s 3s forwards;
+  animation: uncover 0s 4s forwards;
 }
 @keyframes uncover {
   to {

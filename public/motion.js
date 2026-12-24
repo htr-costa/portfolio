@@ -6,6 +6,7 @@
   const word = opening.querySelector('.wordmark')
   const logo = document.querySelector('.masthead .logo')
   const ease = 'cubic-bezier(.72,0,.15,1)'
+  const logoHold = 600
   const stopOpening = () => {
     opening.remove()
     root.classList.remove('animating')
@@ -40,7 +41,7 @@
           { opacity: 0, transform: 'translateY(-.45em)', offset: 0.58 },
           { width: '0px', opacity: 0, transform: 'translateY(-.45em)' }
         ],
-        { delay: 220 + i * 40, duration: 470, easing: ease, fill: 'forwards' }
+        { delay: 260 + i * 60, duration: 720, easing: 'cubic-bezier(.56,0,.22,1)', fill: 'forwards' }
       )
     )
     await Promise.all(folds.map((animation) => animation.finished))
@@ -51,19 +52,19 @@
     const y = dest.top + dest.height / 2 - rect.top - rect.height / 2
     const ratio = dest.width / rect.width
     opening.animate([{ backgroundColor: '#fff' }, { backgroundColor: '#ffffff00' }], {
-      delay: 185,
+      delay: logoHold + 60,
       duration: 490,
       easing: 'ease-in-out',
       fill: 'forwards'
     })
     await word.animate(
       [{ transform: 'none' }, { transform: `translate(${x}px,${y}px) scale(${ratio})` }],
-      { delay: 125, duration: 580, easing: ease, fill: 'forwards' }
+      { delay: logoHold, duration: 580, easing: ease, fill: 'forwards' }
     ).finished
     stopOpening()
   }
   introduce().catch(stopOpening)
-  setTimeout(stopOpening, 2800)
+  setTimeout(stopOpening, 3600)
 
   const scene = document.querySelector('.landscape')
   const canvas = scene.querySelector('canvas')
