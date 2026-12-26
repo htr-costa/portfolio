@@ -39,6 +39,26 @@ export const engineering = {
       ]
     ]
   },
+  seatly: {
+    title: ['Como construí o estádio', 'How I built the stadium'],
+    steps: [
+      [
+        'TypeScript',
+        'Gero as arquibancadas e a posição de cada cadeira a partir da configuração de anéis, setores e fileiras.',
+        'I generate the stands and seat positions from a configuration that describes tiers, sections and rows.'
+      ],
+      [
+        'Three.js + React Three Fiber',
+        'Uso três níveis de detalhe para as cadeiras. Só as mais próximas da câmera ganham o modelo completo, com assento e encosto moldados.',
+        'I use three levels of detail for the seats. Only those closest to the camera get the full model with a molded seat and backrest.'
+      ],
+      [
+        'Next.js + React',
+        'Na demo, dá para escolher o lugar por toque, mouse ou teclado. Se o navegador não tiver WebGL, o seletor exibe uma lista de setores e assentos.',
+        'The demo supports touch, mouse and keyboard navigation. In browsers without WebGL, the picker shows a list of sections and seats.'
+      ]
+    ]
+  },
   'amores-fati': {
     title: ['Arquitetura da plataforma', 'Platform architecture'],
     steps: [

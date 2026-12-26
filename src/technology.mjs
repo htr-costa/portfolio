@@ -3,6 +3,7 @@ export const marks = {
   TypeScript: 'typescript-icon',
   JavaScript: 'javascript',
   React: 'react',
+  'Three.js': 'threejs',
   'React Native': 'react',
   Tauri: 'tauri',
   Rust: 'rust',
@@ -50,6 +51,11 @@ export const deck = [
     'Tauri',
     'Uso Tauri para ligar o editor em React ao código em Rust no Windows.',
     'I use Tauri to connect the React editor to Rust on Windows.'
+  ],
+  [
+    'Three.js',
+    'Construí o estádio do Seatly e a transição da vista aérea até a cadeira escolhida.',
+    'I built Seatly’s stadium and the camera move from the aerial view to the selected seat.'
   ],
   [
     'FFmpeg',

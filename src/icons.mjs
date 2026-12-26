@@ -1,4 +1,6 @@
 const glyphs = {
+  ticket:
+    '<path d="M1 3h14v3a2 2 0 0 0 0 4v3H1v-3a2 2 0 0 0 0-4zM10 3v2m0 2v2m0 2v2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
   code: '<path d="m5 4-4 4 4 4M11 4l4 4-4 4M9.5 1 6.5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   commit:
     '<g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="3.6"/><path d="M0 8h4.5M11.5 8H16"/></g>',

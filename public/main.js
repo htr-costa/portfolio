@@ -113,6 +113,7 @@
 
   function route() {
     const project = cases.find((item) => item.dataset.case === location.hash.slice(1))
+    reader.querySelectorAll('video').forEach((video) => video.pause())
     if (viewer.open) viewer.close()
     if (project) {
       cases.forEach((item) => {

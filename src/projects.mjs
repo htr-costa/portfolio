@@ -1,4 +1,5 @@
 const repo = 'https://github.com/htr-costa/streamers-best-friend-releases'
+const seatlyDemo = 'https://seatly-demo.vercel.app/'
 
 export const projects = [
   {
@@ -113,6 +114,73 @@ export const projects = [
           [
             'Desenhei uma versão própria para o celular. Também escrevi scripts para tratar as fotos. Assim, consigo trocar as imagens sem abrir um editor.',
             'I designed a separate layout for phones. I also wrote scripts to process the photos, so I can swap in a new image without opening an editor.'
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    id: 'seatly',
+    name: 'Seatly',
+    icon: 'ticket',
+    wide: true,
+    kind: ['Componente 3D', '3D component'],
+    period: ['Dez. de 2026', 'Dec 2026'],
+    status: ['Abrir demo interativa', 'Open interactive demo'],
+    statusLink: seatlyDemo,
+    stack: ['React', 'TypeScript', 'Three.js', 'Next.js'],
+    intro: [
+      'Criei um seletor de assentos em 3D para sites de ingressos. Quem vai ao jogo pode explorar o estádio e ver o campo da cadeira escolhida antes de comprar.',
+      'I built a 3D seat picker for ticketing sites. Fans can explore the stadium and check the view from their seat before buying a ticket.'
+    ],
+    video: 'seatly.mp4',
+    images: [
+      [
+        'seatly-estadio',
+        'Estádio',
+        'Stadium',
+        'Vista aérea do Aurora Park com o setor 311 em destaque',
+        'Aerial view of Aurora Park with section 311 highlighted'
+      ],
+      [
+        'seatly-setor',
+        'Setor',
+        'Section',
+        'Arquibancada do setor 311 com a cadeira 8 da fileira 25 em destaque',
+        'Section 311 with seat 8 in row 25 highlighted'
+      ],
+      [
+        'seatly-vista',
+        'Vista',
+        'View',
+        'Visão do campo a partir da cadeira 8, na fileira 25 do setor 311',
+        'View of the pitch from section 311, row 25, seat 8'
+      ]
+    ],
+    links: [
+      [seatlyDemo, 'Testar a demo', 'Try the demo'],
+      ['https://github.com/htr-costa/Seatly', 'Repositório', 'Repository']
+    ],
+    sections: [
+      {
+        title: ['Como é assistir ao jogo daqui?', 'What’s the view like from here?'],
+        copy: [
+          [
+            'Num mapa de assentos, duas cadeiras do mesmo preço parecem iguais. No Seatly, a câmera sai da vista aérea, passa pela arquibancada e chega à altura dos olhos de quem está sentado. Dá para olhar para os dois gols e comparar a vista de outros lugares.',
+            'On a seating chart, two seats at the same price can look identical. In Seatly, the camera moves from a bird’s-eye view of the stadium down to eye level in the stands. You can look toward either goal and compare the view from different seats.'
+          ],
+          [
+            'Criei o Aurora Park para demonstrar esse percurso. O estádio, os times e os preços são fictícios.',
+            'I designed Aurora Park for the demo. The stadium, teams and prices are fictional.'
+          ]
+        ]
+      },
+      {
+        title: ['Integração com a loja', 'How it fits into a ticket shop'],
+        copy: [
+          [
+            'Desenvolvi o Seatly como um componente React. A loja informa os dados do evento, os preços e os lugares disponíveis. Quando o torcedor confirma a escolha, o componente devolve os assentos e seus valores. A loja cuida do pagamento e da emissão dos ingressos.',
+            'I built Seatly as a React component. The shop supplies event details, prices and seat availability. When the fan confirms their choice, Seatly returns the selected seats and prices. The shop handles payment and issues the tickets.'
           ]
         ]
       }

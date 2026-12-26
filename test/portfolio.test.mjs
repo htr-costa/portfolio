@@ -114,10 +114,12 @@ for (const language of ['pt', 'en']) {
     const html = render(language, activity, 'https://example.org/', false, commits)
     assert.ok(html.includes('<strong>' + commits + '</strong>'))
     assert.ok(html.includes('<dialog class="cv"'))
-    assert.equal((html.match(/data-case="/g) || []).length, 4)
+    assert.equal((html.match(/data-case="/g) || []).length, projects.length)
     for (const project of projects) {
       assert.ok(html.includes(`data-case="${project.id}"`))
       assert.ok(html.includes(`href="#${project.id}"`))
+      for (const [url] of project.links) assert.ok(html.includes(`href="${url}"`))
+      if (project.video) assert.ok(html.includes(`preload="none" src="images/${project.video}"`))
     }
     const file = language === 'pt' ? 'curriculo' : 'resume'
     assert.ok(html.includes(`class="resume" href="resumes/heitor-costa-grivicich-${file}.pdf"`))

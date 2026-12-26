@@ -41,11 +41,21 @@
   for (const gallery of document.querySelectorAll('.gallery:not(.phones)')) {
     const preview = gallery.querySelector('.enlarge')
     const frame = preview.querySelector('img')
-    const buttons = Array.from(gallery.querySelectorAll('[data-image]'))
+    const video = gallery.querySelector('video')
+    const buttons = Array.from(gallery.querySelectorAll('.frames button'))
     let active = 0
     function select(button) {
       active = buttons.indexOf(button)
       buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
+      if (video) {
+        preview.hidden = button.hasAttribute('data-video')
+        video.hidden = !preview.hidden
+        if (!video.hidden) {
+          video.play().catch(() => {}) // Native controls remain available if playback is blocked.
+          return
+        }
+        video.pause()
+      }
       setImage(frame, button)
       frame.classList.remove('switching')
       frame
@@ -53,18 +63,18 @@
         .then(() => frame.classList.add('switching'))
         .catch(() => {})
     }
-    gallery.querySelectorAll('.frames button').forEach((button) => {
+    buttons.forEach((button) => {
       button.addEventListener('click', () => select(button))
     })
     gallery.addEventListener('keydown', (event) => {
-      if (buttons.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+      if (event.target === video || buttons.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
       event.preventDefault()
       const step = event.key === 'ArrowRight' ? 1 : -1
       const next = buttons[(active + step + buttons.length) % buttons.length]
       select(next)
-      if (event.target !== preview) next.focus({ preventScroll: true })
+      if (event.target !== preview || preview.hidden) next.focus({ preventScroll: true })
     })
-    preview.addEventListener('click', () => openViewer(buttons[active]))
+    preview.addEventListener('click', () => openViewer(buttons[active] || preview))
   }
   for (const still of document.querySelectorAll('.still')) {
     still.addEventListener('click', () => openViewer(still))

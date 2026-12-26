@@ -48,7 +48,7 @@ export function render(lang, activity, site, live = false, commits = null) {
   function projectLink(project) {
     const [first] = project.images
     const cover = project.gallery === 'phones' ? project.images.slice(0, 3) : [first]
-    return `<article class="project">
+    return `<article class="project${project.wide ? ' project-wide' : ''}">
       <div class="project-preview ${project.id}" aria-hidden="true">
         ${cover.map(([file]) => `<img src="images/${file}.webp" alt="" loading="lazy" decoding="async">`).join('')}
         ${project.id === 'streamers-best-friend' ? '<img class="vertical" src="images/resultado.webp" alt="" loading="lazy" decoding="async">' : ''}
@@ -82,22 +82,25 @@ export function render(lang, activity, site, live = false, commits = null) {
     </button>`
   }
 
-  function gallery({ images, gallery }) {
+  function gallery({ images, gallery, video }) {
     if (gallery === 'phones') {
       return `<div class="gallery phones" role="group" ${label('Telas do aplicativo', 'App screens')}>
         ${images.map((image) => still(image)).join('')}
       </div>`
     }
     const [first] = images
+    const hasControls = images.length > 1 || Boolean(video)
     return `<div class="gallery">
-      <button type="button" class="enlarge" aria-haspopup="dialog" ${label('Ampliar imagem', 'Enlarge image')} ${images.length === 1 ? frameData(first) : ''}>
+        <button type="button" class="enlarge" aria-haspopup="dialog" ${label('Ampliar imagem', 'Enlarge image')} ${hasControls ? '' : frameData(first)}>
         <img src="images/${first[0]}.webp" loading="lazy" ${attr('alt', first[3], first[4])}>
         <span>${icon('expand')}</span>
       </button>
+        ${video ? `<video hidden controls playsinline muted preload="none" src="images/${video}" ${label('Da vista aérea à cadeira escolhida', 'From the aerial view to the selected seat')}></video>` : ''}
       ${
-        images.length > 1
+          hasControls
           ? `<div class="frames" role="group" ${label('Telas do projeto', 'Project screenshots')}>
         ${images.map((image, index) => `<button type="button" ${frameData(image)} aria-pressed="${index === 0}">${text(image[1], image[2])}</button>`).join('')}
+          ${video ? `<button type="button" data-video aria-pressed="false"><span aria-hidden="true">▶ </span>${text('Vídeo', 'Video')}</button>` : ''}
       </div>`
           : ''
       }
@@ -106,11 +109,12 @@ export function render(lang, activity, site, live = false, commits = null) {
 
   function details(project, index) {
     const next = projects[(index + 1) % projects.length]
+    const status = text(...project.status)
     return `<article data-case="${project.id}" hidden>
       <header class="case-intro">
         <div class="eyebrow">${icon(project.icon)}${text(...project.kind)} <span class="muted">/</span> ${text(...project.period)}</div>
         <h2 id="title-${project.id}">${escape(project.name)}</h2>
-        <div class="status">${text(...project.status)}</div>
+          <div class="status">${project.statusLink ? external(project.statusLink, status + ' <span aria-hidden="true">↗</span>') : status}</div>
         <p>${text(...project.intro)}</p>
         ${stack(project.stack)}
       </header>
