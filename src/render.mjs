@@ -40,8 +40,7 @@ export function render(lang, activity, site, live = false, commits = null) {
   </div>`
   const resumeButton = `<button class="resume open-resume" type="button" aria-haspopup="dialog">${icon('page')}${text('Currículo', 'Résumé')}</button>`
   const download = `<a class="resume" ${attr('href', ...resume)} download>${icon('download')}${text('Baixar PDF', 'Download PDF')}</a>`
-  const heading = (pt, english) =>
-    `<h2>${text(pt, english)}<span class="period" aria-hidden="true"></span></h2>`
+  const heading = (pt, english) => `<h2>${text(pt, english)}</h2>`
   const stack = (items) =>
     `<ul class="stack">${items.map((item) => `<li>${mark(item)}${Array.isArray(item) ? text(...item) : escape(item)}</li>`).join('')}</ul>`
 
@@ -188,15 +187,11 @@ export function render(lang, activity, site, live = false, commits = null) {
   <main id="principal">
     <section class="wrap hero" id="inicio" aria-labelledby="name">
       <div class="hero-copy">
-        <div class="role">${icon('code')}${text('Desenvolvedor', 'Software developer')}</div>
-        <h1 id="name">Heitor Costa<br>Grivicich<span class="brand-stop" aria-hidden="true">.</span></h1>
+        <h1 id="name">Heitor Costa<br>Grivicich</h1>
         <p>${text('Estudante de Engenharia de Software na', 'Software engineering student at')} <strong>PUCRS</strong> ${text('e Estagiário de TI na', 'and IT intern at the')} <strong>Brigada Militar</strong>.</p>
-        <div class="hero-links">
-          <a class="primary" href="#projetos">${icon('folder')}${text('Ver projetos', 'View projects')}</a>
-          <div class="socials">
-            ${external(profile.github, icon('github') + '<span class="sr-only">GitHub</span>')}
-            ${external(profile.linkedin, icon('linkedin') + '<span class="sr-only">LinkedIn</span>')}
-          </div>
+        <div class="socials">
+          ${external(profile.github, icon('github') + '<span class="sr-only">GitHub</span>')}
+          ${external(profile.linkedin, icon('linkedin') + '<span class="sr-only">LinkedIn</span>')}
         </div>
       </div>
       <div class="landscape" aria-hidden="true">
