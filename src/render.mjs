@@ -179,7 +179,8 @@ export function render(lang, activity, site, live = false, commits = null) {
         ${navigation.map(([id, pt, english]) => `<a href="#${id}">${text(pt, english)}</a>`).join('')}
       </nav>
       <div class="actions">
-        ${languages}${resumeButton}
+        ${languages}
+        <button class="resume-link open-resume" type="button" aria-haspopup="dialog">${text('Currículo', 'Résumé')}${icon('arrowUpRight')}</button>
         <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">${icon('menu')}${icon('close')}</button>
       </div>
     </div>
@@ -187,7 +188,7 @@ export function render(lang, activity, site, live = false, commits = null) {
   <main id="principal">
     <section class="wrap hero" id="inicio" aria-labelledby="name">
       <div class="hero-copy">
-        <h1 id="name">Heitor Costa<br>Grivicich</h1>
+        <h1 id="name">Heitor Costa<br><span class="surname">Grivicich</span></h1>
         <p>${text('Estudante de Engenharia de Software na', 'Software engineering student at')} <strong>PUCRS</strong> ${text('e Estagiário de TI na', 'and IT intern at the')} <strong>Brigada Militar</strong>.</p>
         <div class="socials">
           ${external(profile.github, icon('github') + '<span class="sr-only">GitHub</span>')}
